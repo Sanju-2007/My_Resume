@@ -1,179 +1,424 @@
 "use client";
 
-import React from "react";
-import { X, ExternalLink, Github, CheckCircle2, Server, Layers, Cpu, Sparkles } from "lucide-react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  X,
+  ExternalLink,
+  Github,
+  CheckCircle2,
+  Layers,
+  Cpu,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
 import { Project } from "@/data/portfolio";
+
+export interface OriginRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
 
 interface ProjectModalProps {
   project: Project | null;
+  originRect: OriginRect | null;
   onClose: () => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  if (!project) return null;
+type ReviewPhase = "flying" | "popped";
+
+export function ProjectModal({ project, originRect, onClose }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const prefersReducedMotion = useReducedMotion();
+
+  const [phase, setPhase] = useState<ReviewPhase>("flying");
+  const [viewportWidth, setViewportWidth] = useState<number>(1280);
+
+  // Sync dialog open/close state with the native top-layer <dialog>
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (project) {
+      setViewportWidth(window.innerWidth);
+      setPhase(prefersReducedMotion ? "popped" : "flying");
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [project, prefersReducedMotion]);
+
+  // Handle native cancel (Esc key) and close events cleanly
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const handleClose = () => {
+      dialog.returnValue = "";
+      onClose();
+    };
+
+    dialog.addEventListener("close", handleClose);
+    return () => {
+      dialog.removeEventListener("close", handleClose);
+    };
+  }, [onClose]);
+
+  // Light-dismiss when pointer presses and releases outside the popped-out card
+  const pressedOutsideRef = useRef(false);
+
+  const isPointOutsideCard = (clientX: number, clientY: number) => {
+    if (!cardRef.current) return false;
+    const rect = cardRef.current.getBoundingClientRect();
+    return (
+      clientX < rect.left ||
+      clientX > rect.right ||
+      clientY < rect.top ||
+      clientY > rect.bottom
+    );
+  };
+
+  const handleDialogPointerDown = (e: React.PointerEvent<HTMLDialogElement>) => {
+    pressedOutsideRef.current = isPointOutsideCard(e.clientX, e.clientY);
+  };
+
+  const handleDialogPointerUp = (e: React.PointerEvent<HTMLDialogElement>) => {
+    if (pressedOutsideRef.current && isPointOutsideCard(e.clientX, e.clientY)) {
+      handleRequestClose();
+    }
+    pressedOutsideRef.current = false;
+  };
+
+  // Compute flight delta from the clicked card's viewport position to the top-center stage
+  const flightGeometry = useMemo(() => {
+    const targetWidth = Math.min(896, Math.max(300, viewportWidth - 32));
+    if (!originRect) {
+      return {
+        dx: 0,
+        dy: 220,
+        startScale: 0.72,
+      };
+    }
+    const originCenterX = originRect.left + originRect.width / 2;
+    const originCenterY = originRect.top + originRect.height / 2;
+    const destCenterX = viewportWidth / 2;
+    const destCenterY = 148;
+
+    return {
+      dx: originCenterX - destCenterX,
+      dy: originCenterY - destCenterY,
+      startScale: Math.max(0.45, Math.min(0.86, originRect.width / targetWidth)),
+    };
+  }, [originRect, viewportWidth]);
+
+  const handleRequestClose = () => {
+    const dialog = dialogRef.current;
+    if (dialog && dialog.open) {
+      dialog.close();
+    } else {
+      onClose();
+    }
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-dark-canvas/70 backdrop-blur-md animate-fade-in">
-      <div 
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-canvas-pure rounded-2xl border border-ink-border shadow-float p-6 sm:p-8 md:p-10"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-full bg-canvas-subtle hover:bg-canvas-elevated text-ink-secondary hover:text-ink-primary transition-colors"
-          aria-label="Close project modal"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {/* Modal Header */}
-        <div className="space-y-3 pr-10 border-b border-ink-border/60 pb-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-canvas-subtle text-ink-secondary border border-ink-border/60">
-              {project.category}
-            </span>
-            <span className="text-xs font-mono text-ink-muted">
-              Released {project.year}
-            </span>
-            {project.badge && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cobalt-subtle text-cobalt border border-cobalt/20">
-                {project.badge}
-              </span>
-            )}
-          </div>
-
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
-            {project.title}
-          </h3>
-          <p className="text-base sm:text-lg text-ink-secondary font-serif italic">
-            {project.tagline}
-          </p>
-        </div>
-
-        {/* Modal Body */}
-        <div className="py-6 space-y-8">
-          {/* Key Metrics */}
-          {project.metrics && project.metrics.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-canvas-subtle border border-ink-border/50">
-              {project.metrics.map((m, i) => (
-                <div key={i} className="space-y-1">
-                  <div className="text-xs font-mono uppercase text-ink-muted">{m.label}</div>
-                  <div className="text-xl sm:text-2xl font-mono font-bold text-ink-primary">{m.value}</div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Problem & Solution Breakdown */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2 p-5 rounded-xl border border-rose-200/50 bg-rose-50/20">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-rose-700 font-semibold flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                The Problem
-              </h4>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                {project.problem}
-              </p>
-            </div>
-
-            <div className="space-y-2 p-5 rounded-xl border border-emerald-200/50 bg-emerald-50/20">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-emerald-700 font-semibold flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                The Solution
-              </h4>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                {project.solution}
-              </p>
-            </div>
-          </div>
-
-          {/* Architectural Components */}
-          {project.architectureDetails && (
-            <div className="space-y-3 p-5 rounded-xl border border-ink-border/70 bg-canvas/40">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-ink-secondary font-semibold flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-cobalt" />
-                System Dataflow & Pipeline
-              </h4>
-              <div className="p-3 bg-canvas-pure rounded-lg border border-ink-border/60 text-xs font-mono text-ink-primary overflow-x-auto">
-                <code>{project.architectureDetails.flowDescription}</code>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {project.architectureDetails.components.map((comp, idx) => (
-                  <span key={idx} className="text-xs font-mono px-2.5 py-1 rounded bg-canvas-pure border border-ink-border/60 text-ink-secondary flex items-center gap-1">
-                    <Layers className="w-3 h-3 text-ink-muted" />
-                    {comp}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Core Features */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-ink-secondary font-semibold">
-              Key Engineering Features
-            </h4>
-            <div className="grid grid-cols-1 gap-2.5">
-              {project.keyFeatures.map((feat, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                  <CheckCircle2 className="w-4 h-4 text-cobalt mt-0.5 shrink-0" />
-                  <span>{feat}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="space-y-2 pt-2">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted">
-              Technology Stack
-            </h4>
-            <div className="flex flex-wrap gap-1.5">
-              {project.technologies.map((t, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1 rounded-full text-xs font-mono bg-canvas-subtle text-ink-primary border border-ink-border/60"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Modal Footer with External Links */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-ink-border/60">
-          <div className="text-xs font-mono text-ink-muted">
-            Designed & Engineered by Sanjay Varma
-          </div>
-
-          <div className="flex items-center gap-3">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-ink-border bg-canvas hover:bg-canvas-subtle text-xs font-medium text-ink-primary transition-colors"
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as React.DialogHTMLAttributes<HTMLDialogElement>)}
+      aria-labelledby={project ? titleId : undefined}
+      onPointerDown={handleDialogPointerDown}
+      onPointerUp={handleDialogPointerUp}
+      className="project-review-dialog fixed inset-0 w-screen h-screen max-w-none max-h-none m-0 p-0 border-0 overflow-y-auto focus:outline-none"
+    >
+      {project && (
+        <div className="min-h-full w-full flex flex-col items-center justify-start pt-6 sm:pt-10 pb-14 px-4 sm:px-6">
+          {/* STAGE 1: Flies from card position to top while spinning */}
+          {phase === "flying" && !prefersReducedMotion && (
+            <motion.div
+              key={`fly-${project.id}`}
+              initial={{
+                x: flightGeometry.dx,
+                y: flightGeometry.dy,
+                scale: flightGeometry.startScale,
+                rotate: 0,
+                opacity: 0.92,
+              }}
+              animate={{
+                x: [flightGeometry.dx, flightGeometry.dx * 0.25, 0],
+                y: [flightGeometry.dy, flightGeometry.dy * 0.35 - 36, 0],
+                scale: [flightGeometry.startScale, flightGeometry.startScale * 0.86, 0.94],
+                rotate: [0, 190, 360],
+                opacity: 1,
+              }}
+              transition={{
+                duration: 0.56,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              onAnimationComplete={() => setPhase("popped")}
+              className="w-full max-w-4xl rounded-3xl border border-ink-border bg-canvas-pure shadow-float overflow-hidden will-change-transform"
             >
-              <Github className="w-3.5 h-3.5" />
-              <span>Source Repository</span>
-            </a>
+              <div
+                className="h-1.5 w-full"
+                style={{ backgroundColor: project.accentColor || "#315EFB" }}
+              />
+              <div className="p-6 sm:p-8 flex items-center justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    {project.badge && (
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cobalt-subtle text-cobalt border border-cobalt/20">
+                        {project.badge}
+                      </span>
+                    )}
+                    <span className="text-xs font-mono text-ink-muted">
+                      {project.category} · {project.year}
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-ink-primary">
+                    {project.title}
+                  </h2>
+                  <p className="text-sm sm:text-base font-serif italic text-ink-secondary">
+                    {project.tagline}
+                  </p>
+                </div>
+                <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-cobalt shrink-0">
+                  <Sparkles className="w-4 h-4" />
+                  <span>Opening Review…</span>
+                </div>
+              </div>
+            </motion.div>
+          )}
 
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-ink-primary hover:bg-ink-primary/90 text-xs font-medium text-canvas transition-colors"
-              >
-                <span>Live Interactive Demo</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
-          </div>
+          {/* STAGE 2: Pops out at top and presents full project details + bottom Git link */}
+          {phase === "popped" && (
+            <motion.div
+              ref={cardRef}
+              key={`pop-${project.id}`}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0.95, scale: 0.9, y: -6 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: [0.9, 1.03, 1], y: 0 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0.12 : 0.38,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative w-full max-w-4xl bg-canvas-pure rounded-3xl border border-ink-border shadow-float overflow-hidden will-change-transform"
+            >
+              {/* Top Accent Strip */}
+              <div
+                className="h-1.5 w-full"
+                style={{ backgroundColor: project.accentColor || "#315EFB" }}
+              />
+
+              <div className="p-6 sm:p-8 md:p-10">
+                {/* Modal Header */}
+                <div className="relative space-y-3 pr-12 border-b border-ink-border/60 pb-6">
+                  <button
+                    type="button"
+                    onClick={handleRequestClose}
+                    className="absolute top-0 right-0 p-2 rounded-full bg-canvas-subtle hover:bg-canvas-elevated text-ink-secondary hover:text-ink-primary border border-ink-border/60 transition-colors"
+                    aria-label="Close project review"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-canvas-subtle text-ink-secondary border border-ink-border/60">
+                      {project.category}
+                    </span>
+                    <span className="text-xs font-mono text-ink-muted">
+                      {project.year}
+                    </span>
+                    {project.badge && (
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cobalt-subtle text-cobalt border border-cobalt/20">
+                        {project.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <h1
+                    id={titleId}
+                    className="text-2xl sm:text-4xl font-bold tracking-tight text-ink-primary"
+                  >
+                    {project.title}
+                  </h1>
+                  <p className="text-base sm:text-lg text-ink-secondary font-serif italic">
+                    {project.tagline}
+                  </p>
+                </div>
+
+                {/* Details Reveal */}
+                <motion.div
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.3, delay: prefersReducedMotion ? 0 : 0.08 }}
+                  className="py-6 space-y-7"
+                >
+                  {/* Key Metrics */}
+                  {project.metrics && project.metrics.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-canvas-subtle border border-ink-border/60">
+                      {project.metrics.map((m, i) => (
+                        <div key={i} className="space-y-0.5">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+                            {m.label}
+                          </div>
+                          <div className="text-xl sm:text-2xl font-mono font-bold text-ink-primary">
+                            {m.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Problem & Solution */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="space-y-2 p-5 rounded-2xl border border-rose-200/60 bg-rose-50/30">
+                      <h2 className="text-xs font-mono uppercase tracking-wider text-rose-700 font-semibold flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        Problem Statement
+                      </h2>
+                      <p className="text-sm text-ink-secondary leading-relaxed">
+                        {project.problem}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2 p-5 rounded-2xl border border-emerald-200/60 bg-emerald-50/30">
+                      <h2 className="text-xs font-mono uppercase tracking-wider text-emerald-700 font-semibold flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        Engineered Solution
+                      </h2>
+                      <p className="text-sm text-ink-secondary leading-relaxed">
+                        {project.solution}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Role & Contribution */}
+                  <div className="p-5 rounded-2xl border border-cobalt/20 bg-cobalt-subtle/40 space-y-1.5">
+                    <h2 className="text-xs font-mono uppercase tracking-wider text-cobalt font-semibold">
+                      My Engineering Contribution
+                    </h2>
+                    <p className="text-sm text-ink-primary leading-relaxed">
+                      {project.contribution}
+                    </p>
+                  </div>
+
+                  {/* Architectural Components & Dataflow */}
+                  {project.architectureDetails && (
+                    <div className="space-y-3 p-5 rounded-2xl border border-ink-border/70 bg-canvas/60">
+                      <h2 className="text-xs font-mono uppercase tracking-wider text-ink-secondary font-semibold flex items-center gap-2">
+                        <Cpu className="w-4 h-4 text-cobalt" />
+                        System Dataflow & Pipeline
+                      </h2>
+                      <div className="p-3 bg-canvas-pure rounded-xl border border-ink-border/60 text-xs font-mono text-ink-primary overflow-x-auto">
+                        <code>{project.architectureDetails.flowDescription}</code>
+                      </div>
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {project.architectureDetails.components.map((comp, idx) => (
+                          <span
+                            key={idx}
+                            className="text-xs font-mono px-2.5 py-1 rounded-lg bg-canvas-pure border border-ink-border/60 text-ink-secondary flex items-center gap-1"
+                          >
+                            <Layers className="w-3 h-3 text-ink-muted" />
+                            {comp}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Core Features */}
+                  <div className="space-y-3">
+                    <h2 className="text-xs font-mono uppercase tracking-wider text-ink-secondary font-semibold">
+                      Key Engineering Features
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {project.keyFeatures.map((feat, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm text-ink-secondary p-3 rounded-xl bg-canvas-subtle/60 border border-ink-border/40"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-cobalt mt-0.5 shrink-0" />
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Tech Stack */}
+                  <div className="space-y-2">
+                    <h2 className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+                      Technology Stack
+                    </h2>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.map((t, idx) => (
+                        <span
+                          key={idx}
+                          className="px-3 py-1 rounded-full text-xs font-mono bg-canvas-subtle text-ink-primary border border-ink-border/60"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Bottom Git Repository Link Section */}
+                <div className="pt-6 border-t border-ink-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted block">
+                      Git Repository
+                    </span>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs sm:text-sm font-mono text-cobalt hover:underline truncate block"
+                    >
+                      {project.githubUrl}
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink-primary hover:bg-ink-primary/90 text-xs sm:text-sm font-medium text-canvas shadow-card transition-all hover:-translate-y-0.5"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>Open GitHub Repository</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+
+                    {project.liveUrl && project.liveUrl !== project.githubUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-ink-border bg-canvas hover:bg-canvas-subtle text-xs font-medium text-ink-primary transition-colors"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
         </div>
-      </div>
-    </div>
+      )}
+    </dialog>
   );
 }
-
