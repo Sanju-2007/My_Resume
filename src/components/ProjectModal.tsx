@@ -12,7 +12,7 @@ import {
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
-import { Project } from "@/data/portfolio";
+import { Project, portfolioData } from "@/data/portfolio";
 
 export interface OriginRect {
   left: number;
@@ -70,6 +70,15 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
     };
   }, [onClose]);
 
+  const handleRequestClose = () => {
+    const dialog = dialogRef.current;
+    if (dialog && dialog.open) {
+      dialog.close();
+    } else {
+      onClose();
+    }
+  };
+
   // Light-dismiss when pointer presses and releases outside the popped-out card
   const pressedOutsideRef = useRef(false);
 
@@ -97,12 +106,12 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
 
   // Compute flight delta from the clicked card's viewport position to the top-center stage
   const flightGeometry = useMemo(() => {
-    const targetWidth = Math.min(896, Math.max(300, viewportWidth - 32));
+    const targetWidth = Math.min(768, Math.max(280, viewportWidth - 32));
     if (!originRect) {
       return {
         dx: 0,
         dy: 220,
-        startScale: 0.72,
+        startScale: 0.65,
       };
     }
     const originCenterX = originRect.left + originRect.width / 2;
@@ -113,18 +122,9 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
     return {
       dx: originCenterX - destCenterX,
       dy: originCenterY - destCenterY,
-      startScale: Math.max(0.45, Math.min(0.86, originRect.width / targetWidth)),
+      startScale: Math.max(0.42, Math.min(0.84, originRect.width / targetWidth)),
     };
   }, [originRect, viewportWidth]);
-
-  const handleRequestClose = () => {
-    const dialog = dialogRef.current;
-    if (dialog && dialog.open) {
-      dialog.close();
-    } else {
-      onClose();
-    }
-  };
 
   return (
     <dialog
@@ -136,64 +136,101 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
       className="project-review-dialog fixed inset-0 w-screen h-screen max-w-none max-h-none m-0 p-0 border-0 overflow-y-auto focus:outline-none"
     >
       {project && (
-        <div className="min-h-full w-full flex flex-col items-center justify-start pt-6 sm:pt-10 pb-14 px-4 sm:px-6">
-          {/* STAGE 1: Flies from card position to top while spinning */}
+        <div
+          className="min-h-full w-full flex flex-col items-center justify-start pt-6 sm:pt-10 pb-14 px-4 sm:px-6"
+          style={{ perspective: "1400px" }}
+        >
+          {/* STAGE 1: Flies upward to the top while rotating around its vertical axis (rotateY) */}
           {phase === "flying" && !prefersReducedMotion && (
             <motion.div
               key={`fly-${project.id}`}
+              style={{ transformStyle: "preserve-3d" }}
               initial={{
                 x: flightGeometry.dx,
                 y: flightGeometry.dy,
                 scale: flightGeometry.startScale,
-                rotate: 0,
-                opacity: 0.92,
+                rotateY: 0,
+                opacity: 0.96,
               }}
               animate={{
                 x: [flightGeometry.dx, flightGeometry.dx * 0.25, 0],
-                y: [flightGeometry.dy, flightGeometry.dy * 0.35 - 36, 0],
-                scale: [flightGeometry.startScale, flightGeometry.startScale * 0.86, 0.94],
-                rotate: [0, 190, 360],
+                y: [flightGeometry.dy, flightGeometry.dy * 0.3 - 28, 0],
+                scale: [flightGeometry.startScale, flightGeometry.startScale * 0.92, 0.95],
+                rotateY: [0, 180, 360],
                 opacity: 1,
               }}
               transition={{
-                duration: 0.56,
+                duration: 0.64,
                 ease: [0.22, 1, 0.36, 1],
               }}
               onAnimationComplete={() => setPhase("popped")}
-              className="w-full max-w-4xl rounded-3xl border border-ink-border bg-canvas-pure shadow-float overflow-hidden will-change-transform"
+              className="relative w-full max-w-3xl will-change-transform"
             >
+              {/* Front Face of the Spinning Card */}
               <div
-                className="h-1.5 w-full"
-                style={{ backgroundColor: project.accentColor || "#315EFB" }}
-              />
-              <div className="p-6 sm:p-8 flex items-center justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    {project.badge && (
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cobalt-subtle text-cobalt border border-cobalt/20">
-                        {project.badge}
+                style={{ backfaceVisibility: "hidden" }}
+                className="w-full rounded-3xl border border-ink-border bg-canvas-pure shadow-float overflow-hidden"
+              >
+                <div
+                  className="h-1.5 w-full"
+                  style={{ backgroundColor: project.accentColor || "#315EFB" }}
+                />
+                <div className="p-6 sm:p-8 flex items-center justify-between gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      {project.badge && (
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cobalt-subtle text-cobalt border border-cobalt/20">
+                          {project.badge}
+                        </span>
+                      )}
+                      <span className="text-xs font-mono text-ink-muted">
+                        {project.category} · {project.year}
                       </span>
-                    )}
-                    <span className="text-xs font-mono text-ink-muted">
-                      {project.category} · {project.year}
-                    </span>
+                    </div>
+                    <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-ink-primary">
+                      {project.title}
+                    </h2>
+                    <p className="text-sm sm:text-base font-serif italic text-ink-secondary">
+                      {project.tagline}
+                    </p>
                   </div>
-                  <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-ink-primary">
-                    {project.title}
-                  </h2>
-                  <p className="text-sm sm:text-base font-serif italic text-ink-secondary">
-                    {project.tagline}
-                  </p>
+                  <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-cobalt shrink-0">
+                    <Sparkles className="w-4 h-4" />
+                    <span>Reviewing…</span>
+                  </div>
                 </div>
-                <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-cobalt shrink-0">
-                  <Sparkles className="w-4 h-4" />
-                  <span>Opening Review…</span>
+              </div>
+
+              {/* Back Face visible mid-spin (90deg to 270deg around vertical Y axis) */}
+              <div
+                style={{
+                  backfaceVisibility: "hidden",
+                  transform: "rotateY(180deg)",
+                }}
+                className="absolute inset-0 rounded-3xl border border-dark-border bg-dark-canvas text-white shadow-dark-card overflow-hidden flex items-center justify-between px-8"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white text-dark-canvas font-bold text-sm flex items-center justify-center">
+                    {portfolioData.personal.monogram}
+                  </div>
+                  <div>
+                    <div className="text-xs font-mono uppercase tracking-widest text-dark-muted">
+                      Project Dossier
+                    </div>
+                    <div className="text-base font-semibold text-white">
+                      {project.title}
+                    </div>
+                  </div>
                 </div>
+                <span
+                  className="w-3 h-3 rounded-full"
+                  style={{ backgroundColor: project.accentColor || "#315EFB" }}
+                />
               </div>
             </motion.div>
           )}
 
-          {/* STAGE 2: Pops out at top and presents full project details + bottom Git link */}
+          {/* STAGE 2: Pops out at top and displays project details + Git repo link at the bottom */}
           {phase === "popped" && (
             <motion.div
               ref={cardRef}
@@ -201,12 +238,12 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
               initial={
                 prefersReducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0.95, scale: 0.9, y: -6 }
+                  : { opacity: 0.96, scale: 0.88, y: -6 }
               }
               animate={
                 prefersReducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 1, scale: [0.9, 1.03, 1], y: 0 }
+                  : { opacity: 1, scale: [0.88, 1.035, 1], y: 0 }
               }
               transition={{
                 duration: prefersReducedMotion ? 0.12 : 0.38,
@@ -261,7 +298,10 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
                 <motion.div
                   initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: prefersReducedMotion ? 0 : 0.3, delay: prefersReducedMotion ? 0 : 0.08 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.3,
+                    delay: prefersReducedMotion ? 0 : 0.08,
+                  }}
                   className="py-6 space-y-7"
                 >
                   {/* Key Metrics */}
