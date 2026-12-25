@@ -237,7 +237,7 @@ export function SelectedWork() {
   return (
     <section
       id="work"
-      className="relative bg-[#050505] text-white py-24 sm:py-28 px-6 sm:px-8 lg:px-12 overflow-hidden snap-start"
+      className="relative bg-[#050505] text-white py-24 sm:py-28 px-6 sm:px-8 lg:px-12 overflow-hidden"
     >
       {/* Subtle Ambient Radial Glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgba(49,94,251,0.18),transparent_60%)]" />
