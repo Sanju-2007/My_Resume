@@ -69,34 +69,38 @@ function ProjectScrollExperience({
     mass: 0.4,
   });
 
-  // Centered title scales up & gently clears as you scroll further
-  const titleScale = useTransform(smoothProgress, [0, 0.45, 0.8], [1, 1.18, 1.35]);
-  const titleOpacity = useTransform(smoothProgress, [0, 0.5, 0.82], [1, 0.9, 0]);
-  const titleY = useTransform(smoothProgress, [0, 0.8], [0, -40]);
+  // Centered title stays in the middle longer, scaling smoothly before clearing for details
+  const titleScale = useTransform(smoothProgress, [0, 0.65, 0.92], [1, 1.16, 1.32]);
+  const titleOpacity = useTransform(smoothProgress, [0, 0.75, 0.95], [1, 1, 0]);
+  const titleY = useTransform(smoothProgress, [0, 0.92], [0, -32]);
 
-  // Scroll hint fades out immediately on scroll
-  const hintOpacity = useTransform(smoothProgress, [0, 0.15], [1, 0]);
+  // Scroll hint fades out once user starts scrolling
+  const hintOpacity = useTransform(smoothProgress, [0, 0.12], [1, 0]);
 
-  // 4 floating UI preview panels expanding outward from behind the centered title (Aenexz Tech effect)
-  const card1X = useTransform(smoothProgress, [0, 0.75], [-110, -460]);
-  const card1Y = useTransform(smoothProgress, [0, 0.75], [-55, -240]);
-  const card1Scale = useTransform(smoothProgress, [0, 0.45, 0.8], [0.82, 1.12, 1.35]);
-  const card1Opacity = useTransform(smoothProgress, [0, 0.55, 0.85], [0.8, 0.95, 0]);
+  // Staggered floating UI preview windows: varied sizes, asymmetric positions, and sequential timing
+  // Window 1 (Large, upper-left): starts visible, rises & exits early
+  const card1X = useTransform(smoothProgress, [0, 0.56], [-135, -450]);
+  const card1Y = useTransform(smoothProgress, [0, 0.56], [-70, -230]);
+  const card1Scale = useTransform(smoothProgress, [0, 0.18, 0.42, 0.56], [0.72, 0.96, 1.2, 1.42]);
+  const card1Opacity = useTransform(smoothProgress, [0, 0.15, 0.42, 0.56], [0.82, 1, 0.95, 0]);
 
-  const card2X = useTransform(smoothProgress, [0, 0.75], [120, 470]);
-  const card2Y = useTransform(smoothProgress, [0, 0.75], [-40, -210]);
-  const card2Scale = useTransform(smoothProgress, [0, 0.45, 0.8], [0.76, 1.08, 1.3]);
-  const card2Opacity = useTransform(smoothProgress, [0, 0.55, 0.85], [0.68, 0.9, 0]);
+  // Window 2 (Compact, lower-right): emerges second
+  const card2X = useTransform(smoothProgress, [0.14, 0.72], [165, 480]);
+  const card2Y = useTransform(smoothProgress, [0.14, 0.72], [95, 250]);
+  const card2Scale = useTransform(smoothProgress, [0.14, 0.32, 0.56, 0.72], [0.42, 0.88, 1.16, 1.38]);
+  const card2Opacity = useTransform(smoothProgress, [0.14, 0.28, 0.56, 0.72], [0, 0.95, 0.95, 0]);
 
-  const card3X = useTransform(smoothProgress, [0, 0.75], [-95, -410]);
-  const card3Y = useTransform(smoothProgress, [0, 0.75], [70, 250]);
-  const card3Scale = useTransform(smoothProgress, [0, 0.45, 0.8], [0.72, 1.05, 1.28]);
-  const card3Opacity = useTransform(smoothProgress, [0, 0.55, 0.85], [0.58, 0.85, 0]);
+  // Window 3 (Medium-wide, upper-right): emerges third
+  const card3X = useTransform(smoothProgress, [0.28, 0.86], [90, 385]);
+  const card3Y = useTransform(smoothProgress, [0.28, 0.86], [-110, -265]);
+  const card3Scale = useTransform(smoothProgress, [0.28, 0.48, 0.72, 0.86], [0.4, 0.9, 1.18, 1.4]);
+  const card3Opacity = useTransform(smoothProgress, [0.28, 0.44, 0.72, 0.86], [0, 0.95, 0.95, 0]);
 
-  const card4X = useTransform(smoothProgress, [0, 0.75], [95, 420]);
-  const card4Y = useTransform(smoothProgress, [0, 0.75], [80, 260]);
-  const card4Scale = useTransform(smoothProgress, [0, 0.45, 0.8], [0.68, 1.02, 1.25]);
-  const card4Opacity = useTransform(smoothProgress, [0, 0.55, 0.85], [0.5, 0.8, 0]);
+  // Window 4 (Tall-medium, lower-left): emerges fourth
+  const card4X = useTransform(smoothProgress, [0.44, 0.98], [-155, -455]);
+  const card4Y = useTransform(smoothProgress, [0.44, 0.98], [55, 215]);
+  const card4Scale = useTransform(smoothProgress, [0.44, 0.64, 0.84, 0.98], [0.38, 0.92, 1.2, 1.42]);
+  const card4Opacity = useTransform(smoothProgress, [0.44, 0.6, 0.84, 0.98], [0, 0.95, 0.95, 0]);
 
   const scrollToDetails = () => {
     detailsRef.current?.scrollIntoView({
@@ -132,9 +136,9 @@ function ProjectScrollExperience({
         </button>
       </div>
 
-      {/* STAGE 1: Aenexz Tech Style — Centered Project Title + Floating UI Previews that expand when scrolling */}
+      {/* STAGE 1: Aenexz Tech Style — Extended scroll runway with staggered floating UI windows */}
       {!prefersReducedMotion && (
-        <div ref={stageRef} className="relative h-[165vh] -mt-16">
+        <div ref={stageRef} className="relative h-[280vh] -mt-16">
           <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center px-6">
             {/* Ambient Spotlight */}
             <div
@@ -144,7 +148,7 @@ function ProjectScrollExperience({
               }}
             />
 
-            {/* Floating UI Preview 1 (Top-Left) */}
+            {/* Floating UI Preview 1 (Large, Upper-Left) */}
             <motion.div
               style={{
                 x: card1X,
@@ -152,12 +156,12 @@ function ProjectScrollExperience({
                 scale: card1Scale,
                 opacity: card1Opacity,
               }}
-              className="pointer-events-none absolute w-52 sm:w-72 h-36 sm:h-44 rounded-2xl overflow-hidden border border-white/15 shadow-2xl will-change-transform"
+              className="pointer-events-none absolute w-60 sm:w-80 h-40 sm:h-48 rounded-2xl overflow-hidden border border-white/15 shadow-2xl will-change-transform"
             >
               <ProjectCardVisual project={project} />
             </motion.div>
 
-            {/* Floating UI Preview 2 (Top-Right) */}
+            {/* Floating UI Preview 2 (Compact, Lower-Right) */}
             <motion.div
               style={{
                 x: card2X,
@@ -165,12 +169,12 @@ function ProjectScrollExperience({
                 scale: card2Scale,
                 opacity: card2Opacity,
               }}
-              className="pointer-events-none absolute w-52 sm:w-72 h-36 sm:h-44 rounded-2xl overflow-hidden border border-white/15 shadow-2xl will-change-transform"
+              className="pointer-events-none absolute w-44 sm:w-52 h-28 sm:h-32 rounded-2xl overflow-hidden border border-white/15 shadow-2xl will-change-transform"
             >
               <ProjectCardVisual project={project} />
             </motion.div>
 
-            {/* Floating UI Preview 3 (Bottom-Left) */}
+            {/* Floating UI Preview 3 (Medium-Wide, Upper-Right) */}
             <motion.div
               style={{
                 x: card3X,
@@ -178,7 +182,7 @@ function ProjectScrollExperience({
                 scale: card3Scale,
                 opacity: card3Opacity,
               }}
-              className="pointer-events-none hidden sm:block absolute w-60 h-40 rounded-2xl overflow-hidden border border-white/15 bg-[#111116]/90 p-4 shadow-2xl will-change-transform"
+              className="pointer-events-none absolute w-52 sm:w-72 h-32 sm:h-36 rounded-2xl overflow-hidden border border-white/15 bg-[#111116]/90 p-4 shadow-2xl will-change-transform"
             >
               <div className="text-[10px] font-mono uppercase text-indigo-300 mb-2">
                 System Pipeline
@@ -188,7 +192,7 @@ function ProjectScrollExperience({
               </div>
             </motion.div>
 
-            {/* Floating UI Preview 4 (Bottom-Right) */}
+            {/* Floating UI Preview 4 (Tall-Medium, Lower-Left) */}
             <motion.div
               style={{
                 x: card4X,
@@ -196,7 +200,7 @@ function ProjectScrollExperience({
                 scale: card4Scale,
                 opacity: card4Opacity,
               }}
-              className="pointer-events-none hidden sm:block absolute w-60 h-40 rounded-2xl overflow-hidden border border-white/15 bg-[#111116]/90 p-4 shadow-2xl will-change-transform"
+              className="pointer-events-none absolute w-48 sm:w-60 h-36 sm:h-44 rounded-2xl overflow-hidden border border-white/15 bg-[#111116]/90 p-4 shadow-2xl will-change-transform"
             >
               <div className="text-[10px] font-mono uppercase text-sky-300 mb-2">
                 Key Metrics
