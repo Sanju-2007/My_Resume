@@ -64,43 +64,60 @@ function ProjectScrollExperience({
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
+    stiffness: 145,
     damping: 26,
-    mass: 0.4,
+    mass: 0.45,
   });
 
-  // Centered title stays in the middle longer, scaling smoothly before clearing for details
-  const titleScale = useTransform(smoothProgress, [0, 0.65, 0.92], [1, 1.16, 1.32]);
-  const titleOpacity = useTransform(smoothProgress, [0, 0.75, 0.95], [1, 1, 0]);
-  const titleY = useTransform(smoothProgress, [0, 0.92], [0, -32]);
+  // Centered title stays in the middle throughout the scroll runway, then scales & clears
+  const titleScale = useTransform(smoothProgress, [0, 0.72, 0.94], [1, 1.12, 1.28]);
+  const titleOpacity = useTransform(smoothProgress, [0, 0.78, 0.96], [1, 1, 0]);
+  const titleY = useTransform(smoothProgress, [0, 0.94], [0, -28]);
 
-  // Scroll hint fades out once user starts scrolling
-  const hintOpacity = useTransform(smoothProgress, [0, 0.12], [1, 0]);
+  const hintOpacity = useTransform(smoothProgress, [0, 0.1], [1, 0]);
 
-  // Staggered floating UI preview windows: varied sizes, asymmetric positions, and sequential timing
-  // Window 1 (Large, upper-left): starts visible, rises & exits early
-  const card1X = useTransform(smoothProgress, [0, 0.56], [-135, -450]);
-  const card1Y = useTransform(smoothProgress, [0, 0.56], [-70, -230]);
-  const card1Scale = useTransform(smoothProgress, [0, 0.18, 0.42, 0.56], [0.72, 0.96, 1.2, 1.42]);
-  const card1Opacity = useTransform(smoothProgress, [0, 0.15, 0.42, 0.56], [0.82, 1, 0.95, 0]);
+  // 7 staggered floating windows — varied sizes, perimeter locations, sequential timings
+  // Window 1: UI Preview Showcase (Upper-Left, Large)
+  const w1X = useTransform(smoothProgress, [0, 0.46], [-210, -450]);
+  const w1Y = useTransform(smoothProgress, [0, 0.46], [-155, -265]);
+  const w1Scale = useTransform(smoothProgress, [0, 0.14, 0.34, 0.46], [0.76, 0.96, 1.12, 1.3]);
+  const w1Opacity = useTransform(smoothProgress, [0, 0.12, 0.34, 0.46], [0.85, 1, 0.95, 0]);
 
-  // Window 2 (Compact, lower-right): emerges second
-  const card2X = useTransform(smoothProgress, [0.14, 0.72], [165, 480]);
-  const card2Y = useTransform(smoothProgress, [0.14, 0.72], [95, 250]);
-  const card2Scale = useTransform(smoothProgress, [0.14, 0.32, 0.56, 0.72], [0.42, 0.88, 1.16, 1.38]);
-  const card2Opacity = useTransform(smoothProgress, [0.14, 0.28, 0.56, 0.72], [0, 0.95, 0.95, 0]);
+  // Window 2: Problem Statement (Lower-Right, Medium-Wide)
+  const w2X = useTransform(smoothProgress, [0.08, 0.56], [225, 480]);
+  const w2Y = useTransform(smoothProgress, [0.08, 0.56], [160, 275]);
+  const w2Scale = useTransform(smoothProgress, [0.08, 0.24, 0.42, 0.56], [0.48, 0.92, 1.1, 1.28]);
+  const w2Opacity = useTransform(smoothProgress, [0.08, 0.22, 0.42, 0.56], [0, 0.98, 0.95, 0]);
 
-  // Window 3 (Medium-wide, upper-right): emerges third
-  const card3X = useTransform(smoothProgress, [0.28, 0.86], [90, 385]);
-  const card3Y = useTransform(smoothProgress, [0.28, 0.86], [-110, -265]);
-  const card3Scale = useTransform(smoothProgress, [0.28, 0.48, 0.72, 0.86], [0.4, 0.9, 1.18, 1.4]);
-  const card3Opacity = useTransform(smoothProgress, [0.28, 0.44, 0.72, 0.86], [0, 0.95, 0.95, 0]);
+  // Window 3: System Pipeline & Components (Upper-Right, Wide)
+  const w3X = useTransform(smoothProgress, [0.18, 0.66], [210, 465]);
+  const w3Y = useTransform(smoothProgress, [0.18, 0.66], [-150, -270]);
+  const w3Scale = useTransform(smoothProgress, [0.18, 0.34, 0.52, 0.66], [0.46, 0.92, 1.1, 1.28]);
+  const w3Opacity = useTransform(smoothProgress, [0.18, 0.32, 0.52, 0.66], [0, 0.98, 0.95, 0]);
 
-  // Window 4 (Tall-medium, lower-left): emerges fourth
-  const card4X = useTransform(smoothProgress, [0.44, 0.98], [-155, -455]);
-  const card4Y = useTransform(smoothProgress, [0.44, 0.98], [55, 215]);
-  const card4Scale = useTransform(smoothProgress, [0.44, 0.64, 0.84, 0.98], [0.38, 0.92, 1.2, 1.42]);
-  const card4Opacity = useTransform(smoothProgress, [0.44, 0.6, 0.84, 0.98], [0, 0.95, 0.95, 0]);
+  // Window 4: Key Metrics & Category (Lower-Left, Compact-Medium)
+  const w4X = useTransform(smoothProgress, [0.28, 0.74], [-225, -475]);
+  const w4Y = useTransform(smoothProgress, [0.28, 0.74], [150, 265]);
+  const w4Scale = useTransform(smoothProgress, [0.28, 0.44, 0.6, 0.74], [0.46, 0.94, 1.12, 1.3]);
+  const w4Opacity = useTransform(smoothProgress, [0.28, 0.42, 0.6, 0.74], [0, 0.98, 0.95, 0]);
+
+  // Window 5: My Engineering Contribution (Mid-Left, Wide)
+  const w5X = useTransform(smoothProgress, [0.4, 0.84], [-275, -520]);
+  const w5Y = useTransform(smoothProgress, [0.4, 0.84], [-10, -35]);
+  const w5Scale = useTransform(smoothProgress, [0.4, 0.56, 0.72, 0.84], [0.45, 0.94, 1.12, 1.28]);
+  const w5Opacity = useTransform(smoothProgress, [0.4, 0.54, 0.72, 0.84], [0, 0.98, 0.95, 0]);
+
+  // Window 6: Key Engineering Features (Mid-Right, Large)
+  const w6X = useTransform(smoothProgress, [0.5, 0.92], [275, 520]);
+  const w6Y = useTransform(smoothProgress, [0.5, 0.92], [15, 40]);
+  const w6Scale = useTransform(smoothProgress, [0.5, 0.66, 0.8, 0.92], [0.45, 0.94, 1.12, 1.28]);
+  const w6Opacity = useTransform(smoothProgress, [0.5, 0.64, 0.8, 0.92], [0, 0.98, 0.95, 0]);
+
+  // Window 7: Technology Stack & Repo (Upper-Center-Left, Wide)
+  const w7X = useTransform(smoothProgress, [0.6, 0.98], [-90, -290]);
+  const w7Y = useTransform(smoothProgress, [0.6, 0.98], [-175, -295]);
+  const w7Scale = useTransform(smoothProgress, [0.6, 0.76, 0.88, 0.98], [0.45, 0.95, 1.12, 1.26]);
+  const w7Opacity = useTransform(smoothProgress, [0.6, 0.74, 0.88, 0.98], [0, 0.98, 0.95, 0]);
 
   const scrollToDetails = () => {
     detailsRef.current?.scrollIntoView({
@@ -116,7 +133,7 @@ function ProjectScrollExperience({
     >
       {/* Fixed Top Bar inside Overlay */}
       <div className="sticky top-0 z-50 flex items-center justify-between px-5 sm:px-8 py-4 pointer-events-none">
-        <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-xs font-mono text-neutral-300">
+        <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-mono text-neutral-300">
           <span
             className="w-2 h-2 rounded-full"
             style={{ backgroundColor: project.accentColor || "#315EFB" }}
@@ -129,16 +146,16 @@ function ProjectScrollExperience({
         <button
           type="button"
           onClick={onClose}
-          className="pointer-events-auto p-2.5 rounded-full bg-black/70 hover:bg-white text-white hover:text-black border border-white/20 backdrop-blur-md transition-colors"
+          className="pointer-events-auto p-2.5 rounded-full bg-black/75 hover:bg-white text-white hover:text-black border border-white/20 backdrop-blur-md transition-colors"
           aria-label="Close project review"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      {/* STAGE 1: Aenexz Tech Style — Extended scroll runway with staggered floating UI windows */}
+      {/* STAGE 1: Extended 340vh Scroll Runway with 7 Staggered Rich Windows */}
       {!prefersReducedMotion && (
-        <div ref={stageRef} className="relative h-[280vh] -mt-16">
+        <div ref={stageRef} className="relative h-[340vh] -mt-16">
           <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center px-6">
             {/* Ambient Spotlight */}
             <div
@@ -148,84 +165,142 @@ function ProjectScrollExperience({
               }}
             />
 
-            {/* Floating UI Preview 1 (Large, Upper-Left) */}
+            {/* Window 1: UI Preview Showcase */}
             <motion.div
-              style={{
-                x: card1X,
-                y: card1Y,
-                scale: card1Scale,
-                opacity: card1Opacity,
-              }}
-              className="pointer-events-none absolute w-60 sm:w-80 h-40 sm:h-48 rounded-2xl overflow-hidden border border-white/15 shadow-2xl will-change-transform"
+              style={{ x: w1X, y: w1Y, scale: w1Scale, opacity: w1Opacity }}
+              className="pointer-events-none absolute z-10 w-64 sm:w-80 min-h-[220px] rounded-2xl overflow-hidden border border-white/20 shadow-2xl will-change-transform"
             >
               <ProjectCardVisual project={project} />
             </motion.div>
 
-            {/* Floating UI Preview 2 (Compact, Lower-Right) */}
+            {/* Window 2: Problem Statement */}
             <motion.div
-              style={{
-                x: card2X,
-                y: card2Y,
-                scale: card2Scale,
-                opacity: card2Opacity,
-              }}
-              className="pointer-events-none absolute w-44 sm:w-52 h-28 sm:h-32 rounded-2xl overflow-hidden border border-white/15 shadow-2xl will-change-transform"
+              style={{ x: w2X, y: w2Y, scale: w2Scale, opacity: w2Opacity }}
+              className="pointer-events-none absolute z-10 w-64 sm:w-80 rounded-2xl border border-rose-400/25 bg-[#120D10]/95 backdrop-blur-md p-5 shadow-2xl space-y-2 will-change-transform"
             >
-              <ProjectCardVisual project={project} />
-            </motion.div>
-
-            {/* Floating UI Preview 3 (Medium-Wide, Upper-Right) */}
-            <motion.div
-              style={{
-                x: card3X,
-                y: card3Y,
-                scale: card3Scale,
-                opacity: card3Opacity,
-              }}
-              className="pointer-events-none absolute w-52 sm:w-72 h-32 sm:h-36 rounded-2xl overflow-hidden border border-white/15 bg-[#111116]/90 p-4 shadow-2xl will-change-transform"
-            >
-              <div className="text-[10px] font-mono uppercase text-indigo-300 mb-2">
-                System Pipeline
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-rose-300 font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                Problem Statement
               </div>
-              <div className="text-xs font-mono text-neutral-300 leading-relaxed line-clamp-4">
+              <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
+                {project.problem}
+              </p>
+            </motion.div>
+
+            {/* Window 3: System Pipeline & Components */}
+            <motion.div
+              style={{ x: w3X, y: w3Y, scale: w3Scale, opacity: w3Opacity }}
+              className="pointer-events-none absolute z-10 w-68 sm:w-[360px] rounded-2xl border border-indigo-400/25 bg-[#0D101B]/95 backdrop-blur-md p-5 shadow-2xl space-y-3 will-change-transform"
+            >
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-indigo-300 font-semibold">
+                <Cpu className="w-3.5 h-3.5" />
+                System Dataflow &amp; Components
+              </div>
+              <p className="text-xs font-mono text-neutral-200 leading-relaxed">
                 {project.architectureDetails?.flowDescription || project.solution}
-              </div>
+              </p>
+              {project.architectureDetails?.components && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {project.architectureDetails.components.slice(0, 4).map((comp, idx) => (
+                    <span
+                      key={idx}
+                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-neutral-200 border border-white/10"
+                    >
+                      {comp}
+                    </span>
+                  ))}
+                </div>
+              )}
             </motion.div>
 
-            {/* Floating UI Preview 4 (Tall-Medium, Lower-Left) */}
+            {/* Window 4: Key Engineering Metrics */}
             <motion.div
-              style={{
-                x: card4X,
-                y: card4Y,
-                scale: card4Scale,
-                opacity: card4Opacity,
-              }}
-              className="pointer-events-none absolute w-48 sm:w-60 h-36 sm:h-44 rounded-2xl overflow-hidden border border-white/15 bg-[#111116]/90 p-4 shadow-2xl will-change-transform"
+              style={{ x: w4X, y: w4Y, scale: w4Scale, opacity: w4Opacity }}
+              className="pointer-events-none absolute z-10 w-64 sm:w-72 rounded-2xl border border-sky-400/25 bg-[#0B121D]/95 backdrop-blur-md p-5 shadow-2xl space-y-3 will-change-transform"
             >
-              <div className="text-[10px] font-mono uppercase text-sky-300 mb-2">
-                Key Metrics
+              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-sky-300 font-semibold">
+                <span>Performance Metrics</span>
+                <span className="text-neutral-400">{project.year}</span>
               </div>
-              <div className="space-y-1.5">
-                {project.metrics?.slice(0, 3).map((m, idx) => (
-                  <div key={idx} className="flex justify-between text-xs font-mono">
-                    <span className="text-neutral-400">{m.label}</span>
+              <div className="space-y-2">
+                {project.metrics?.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-mono"
+                  >
+                    <span className="text-neutral-300">{m.label}</span>
                     <span className="text-white font-bold">{m.value}</span>
                   </div>
                 ))}
               </div>
             </motion.div>
 
-            {/* Radial Dark Contrast Vignette behind Centered Title */}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(5,5,5,0.65)_0%,rgba(5,5,5,0.25)_45%,rgba(5,5,5,0.85)_100%)]" />
+            {/* Window 5: My Engineering Contribution */}
+            <motion.div
+              style={{ x: w5X, y: w5Y, scale: w5Scale, opacity: w5Opacity }}
+              className="pointer-events-none hidden sm:block absolute z-10 w-80 rounded-2xl border border-cobalt/35 bg-[#0C1226]/95 backdrop-blur-md p-5 shadow-2xl space-y-2 will-change-transform"
+            >
+              <div className="text-[11px] font-mono uppercase tracking-wider text-sky-300 font-semibold">
+                My Engineering Contribution
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
+                {project.contribution}
+              </p>
+            </motion.div>
 
-            {/* Centered Project Title (replaces "Aenexz Tech" right in the middle) */}
+            {/* Window 6: Key Engineering Features */}
+            <motion.div
+              style={{ x: w6X, y: w6Y, scale: w6Scale, opacity: w6Opacity }}
+              className="pointer-events-none hidden sm:block absolute z-10 w-80 rounded-2xl border border-emerald-400/25 bg-[#0A1612]/95 backdrop-blur-md p-5 shadow-2xl space-y-2.5 will-change-transform"
+            >
+              <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-semibold">
+                Key Engineering Features
+              </div>
+              <div className="space-y-2">
+                {project.keyFeatures.slice(0, 3).map((feat, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2 text-xs text-neutral-200 leading-snug"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Window 7: Technology Stack & Repository */}
+            <motion.div
+              style={{ x: w7X, y: w7Y, scale: w7Scale, opacity: w7Opacity }}
+              className="pointer-events-none absolute z-10 w-68 sm:w-80 rounded-2xl border border-white/20 bg-[#121216]/95 backdrop-blur-md p-5 shadow-2xl space-y-3 will-change-transform"
+            >
+              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-neutral-300 font-semibold">
+                <span>Technology Stack</span>
+                <span className="text-sky-300">Sanju-2007</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {project.technologies.map((tech, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/10 text-white border border-white/10"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Subtle Center Protection Scrim so Title in the Middle always stays crisp */}
+            <div className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.82)_0%,rgba(5,5,5,0.35)_38%,transparent_70%)]" />
+
+            {/* Centered Project Title (stays in the middle during the scroll sequence) */}
             <motion.div
               style={{
                 scale: titleScale,
                 opacity: titleOpacity,
                 y: titleY,
               }}
-              className="relative z-20 text-center max-w-3xl space-y-4 will-change-transform"
+              className="relative z-30 text-center max-w-2xl space-y-3 px-4 will-change-transform"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-white/10 text-sky-300 border border-white/15 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -234,12 +309,12 @@ function ProjectScrollExperience({
 
               <h1
                 id={titleId}
-                className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)]"
+                className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.95)]"
               >
                 {project.title.split("—")[0].trim()}
               </h1>
 
-              <p className="text-base sm:text-xl font-serif italic text-neutral-200 max-w-xl mx-auto">
+              <p className="text-sm sm:text-lg font-serif italic text-neutral-200 max-w-xl mx-auto">
                 {project.tagline}
               </p>
             </motion.div>
@@ -249,9 +324,9 @@ function ProjectScrollExperience({
               type="button"
               onClick={scrollToDetails}
               style={{ opacity: hintOpacity }}
-              className="absolute bottom-8 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-mono text-neutral-200 backdrop-blur-md transition-colors"
+              className="absolute bottom-8 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-mono text-neutral-200 backdrop-blur-md transition-colors"
             >
-              <span>Scroll to open details</span>
+              <span>Scroll to explore windows &amp; details</span>
               <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
             </motion.button>
           </div>
@@ -261,9 +336,7 @@ function ProjectScrollExperience({
       {/* STAGE 2: Full Project Details & Bottom Git Repo Link */}
       <div
         ref={detailsRef}
-        className={`relative z-30 max-w-4xl mx-auto px-4 sm:px-6 pb-20 ${
-          prefersReducedMotion ? "pt-6" : "-mt-24"
-        }`}
+        className="relative z-30 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-20"
       >
         <div className="bg-canvas-pure text-ink-primary rounded-3xl border border-ink-border shadow-float overflow-hidden">
           <div
