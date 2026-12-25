@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
@@ -11,8 +11,6 @@ import {
   Github,
   Layers,
   Mic,
-  Pause,
-  Play,
   Target,
 } from "lucide-react";
 import { portfolioData, Project } from "@/data/portfolio";
@@ -158,10 +156,11 @@ export function ProjectCardVisual({ project }: { project: Project }) {
 export function SelectedWork() {
   const { projects } = portfolioData;
   const prefersReducedMotion = useReducedMotion();
+  const deckRef = useRef<HTMLDivElement>(null);
+  const wheelLockRef = useRef<number>(0);
+  const wheelAccumRef = useRef<number>(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isHoveringDeck, setIsHoveringDeck] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [originRect, setOriginRect] = useState<OriginRect | null>(null);
   const [isCompactViewport, setIsCompactViewport] = useState(false);
@@ -177,16 +176,37 @@ export function SelectedWork() {
     return () => window.removeEventListener("resize", updateViewport);
   }, []);
 
-  // Continuous loop cycling through project cards (pauses on hover, modal open, or reduced motion)
+  // When cursor is over the project cards and user scrolls, cycle the cards in a loop
   useEffect(() => {
-    if (prefersReducedMotion || isPaused || isHoveringDeck || selectedProject) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % total);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isPaused, isHoveringDeck, selectedProject, total]);
+    const deck = deckRef.current;
+    if (!deck) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (selectedProject) return;
+
+      const primaryDelta =
+        Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(primaryDelta) < 2) return;
+
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now - wheelLockRef.current < 260) {
+        return;
+      }
+
+      wheelAccumRef.current += primaryDelta;
+      if (Math.abs(wheelAccumRef.current) >= 32) {
+        const direction = wheelAccumRef.current > 0 ? 1 : -1;
+        setActiveIndex((prev) => (prev + direction + total) % total);
+        wheelAccumRef.current = 0;
+        wheelLockRef.current = now;
+      }
+    };
+
+    deck.addEventListener("wheel", handleWheel, { passive: false });
+    return () => deck.removeEventListener("wheel", handleWheel);
+  }, [selectedProject, total]);
 
   const handleReviewProject = (
     project: Project,
@@ -217,14 +237,14 @@ export function SelectedWork() {
   return (
     <section
       id="work"
-      className="relative bg-[#050505] text-white py-24 sm:py-32 px-6 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative bg-[#050505] text-white py-24 sm:py-28 px-6 sm:px-8 lg:px-12 overflow-hidden snap-start"
     >
       {/* Subtle Ambient Radial Glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgba(49,94,251,0.18),transparent_60%)]" />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Top Editorial Header (matching reference screenshot) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
+        {/* Top Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div className="space-y-2">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-indigo-400 font-semibold block">
               01 // Selected Work
@@ -237,50 +257,14 @@ export function SelectedWork() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() =>
-                setActiveIndex((prev) => (prev - 1 + total) % total)
-              }
-              aria-label="Previous project"
-              className="p-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-white transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={isPaused ? "Play project loop" : "Pause project loop"}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-xs font-mono text-neutral-200 transition-colors"
-            >
-              {isPaused ? (
-                <>
-                  <Play className="w-3.5 h-3.5" />
-                  <span>Play</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3.5 h-3.5" />
-                  <span>Pause</span>
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveIndex((prev) => (prev + 1) % total)}
-              aria-label="Next project"
-              className="p-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-white transition-colors"
-            >
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+          <p className="text-xs sm:text-sm font-mono text-neutral-400">
+            Scroll over cards to cycle · Click center card to explore
+          </p>
         </div>
 
         {/* 3D Overlapping Fanned Loop Carousel */}
         <div
-          onMouseEnter={() => setIsHoveringDeck(true)}
-          onMouseLeave={() => setIsHoveringDeck(false)}
+          ref={deckRef}
           className="relative h-[470px] sm:h-[510px] w-full flex items-center justify-center"
           style={{ perspective: "1400px" }}
         >
@@ -429,24 +413,44 @@ export function SelectedWork() {
           })}
         </div>
 
-        {/* Bottom Pagination Dots (matching reference screenshot) */}
-        <div className="mt-8 flex items-center justify-center gap-2">
-          {projects.map((project, idx) => {
-            const isCurrent = activeIndex === idx;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Show ${project.title}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  isCurrent
-                    ? "w-8 bg-cobalt"
-                    : "w-2 bg-white/25 hover:bg-white/45"
-                }`}
-              />
-            );
-          })}
+        {/* Bottom Controls: Arrows on either side of the Pagination Dots */}
+        <div className="mt-8 flex items-center justify-center gap-5">
+          <button
+            type="button"
+            onClick={() => setActiveIndex((prev) => (prev - 1 + total) % total)}
+            aria-label="Previous project"
+            className="p-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+
+          <div className="flex items-center justify-center gap-2">
+            {projects.map((project, idx) => {
+              const isCurrent = activeIndex === idx;
+              return (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Show ${project.title}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    isCurrent
+                      ? "w-8 bg-cobalt"
+                      : "w-2 bg-white/25 hover:bg-white/45"
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActiveIndex((prev) => (prev + 1) % total)}
+            aria-label="Next project"
+            className="p-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-white transition-colors"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
 

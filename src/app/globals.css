@@ -24,6 +24,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
     background-color: #FAFAF8;
     color: #171717;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
