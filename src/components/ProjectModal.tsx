@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Project, portfolioData } from "@/data/portfolio";
+import { ProjectCardVisual } from "./SelectedWork";
 
 export interface OriginRect {
   left: number;
@@ -140,7 +141,7 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
           className="min-h-full w-full flex flex-col items-center justify-start pt-6 sm:pt-10 pb-14 px-4 sm:px-6"
           style={{ perspective: "1400px" }}
         >
-          {/* STAGE 1: Flies upward to the top while rotating around its vertical axis (rotateY) */}
+          {/* STAGE 1: Floating UI previews + Project Title spinning around vertical axis (rotateY) to the top */}
           {phase === "flying" && !prefersReducedMotion && (
             <motion.div
               key={`fly-${project.id}`}
@@ -155,49 +156,47 @@ export function ProjectModal({ project, originRect, onClose }: ProjectModalProps
               animate={{
                 x: [flightGeometry.dx, flightGeometry.dx * 0.25, 0],
                 y: [flightGeometry.dy, flightGeometry.dy * 0.3 - 28, 0],
-                scale: [flightGeometry.startScale, flightGeometry.startScale * 0.92, 0.95],
+                scale: [flightGeometry.startScale, flightGeometry.startScale * 0.94, 0.98],
                 rotateY: [0, 180, 360],
                 opacity: 1,
               }}
               transition={{
-                duration: 0.64,
+                duration: 0.68,
                 ease: [0.22, 1, 0.36, 1],
               }}
               onAnimationComplete={() => setPhase("popped")}
               className="relative w-full max-w-3xl will-change-transform"
             >
-              {/* Front Face of the Spinning Card */}
+              {/* Front Face: Floating UI Pictures + Bold Centered Project Title (replacing Aenexz Tech) */}
               <div
                 style={{ backfaceVisibility: "hidden" }}
-                className="w-full rounded-3xl border border-ink-border bg-canvas-pure shadow-float overflow-hidden"
+                className="relative w-full h-[280px] sm:h-[320px] rounded-3xl border border-white/15 bg-[#050508] shadow-float overflow-hidden flex items-center justify-center px-6"
               >
-                <div
-                  className="h-1.5 w-full"
-                  style={{ backgroundColor: project.accentColor || "#315EFB" }}
-                />
-                <div className="p-6 sm:p-8 flex items-center justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      {project.badge && (
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cobalt-subtle text-cobalt border border-cobalt/20">
-                          {project.badge}
-                        </span>
-                      )}
-                      <span className="text-xs font-mono text-ink-muted">
-                        {project.category} · {project.year}
-                      </span>
-                    </div>
-                    <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-ink-primary">
-                      {project.title}
-                    </h2>
-                    <p className="text-sm sm:text-base font-serif italic text-ink-secondary">
-                      {project.tagline}
-                    </p>
+                {/* Floating UI preview cards stacked in depth behind the title */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="w-56 sm:w-64 h-36 sm:h-40 rounded-2xl overflow-hidden border border-white/15 shadow-2xl -translate-x-16 -translate-y-6 -rotate-6 opacity-70">
+                    <ProjectCardVisual project={project} />
                   </div>
-                  <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-cobalt shrink-0">
-                    <Sparkles className="w-4 h-4" />
-                    <span>Reviewing…</span>
+                  <div className="w-56 sm:w-64 h-36 sm:h-40 rounded-2xl overflow-hidden border border-white/15 shadow-2xl translate-x-16 translate-y-6 rotate-6 opacity-55">
+                    <ProjectCardVisual project={project} />
                   </div>
+                </div>
+
+                {/* Soft radial scrim */}
+                <div className="absolute inset-0 bg-radial from-black/30 via-black/55 to-black/85" />
+
+                {/* Centered Bold Project Title */}
+                <div className="relative z-10 text-center space-y-2 max-w-xl">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono bg-white/10 text-sky-300 border border-white/15 backdrop-blur-md">
+                    <Sparkles className="w-3 h-3" />
+                    {project.category}
+                  </span>
+                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+                    {project.title.split("—")[0].trim()}
+                  </h2>
+                  <p className="text-xs sm:text-sm font-serif italic text-neutral-300">
+                    {project.tagline}
+                  </p>
                 </div>
               </div>
 
