@@ -159,36 +159,36 @@ export const portfolioData: PortfolioData = {
   about: {
     headline: "Curious by nature. Engineer by practice.",
     leadParagraph:
-      "I view software engineering as the art of bridging rigorous mathematical and computational foundations with intuitive, high-performance software products.",
+      "I believe great engineering starts with curiosity, a willingness to learn fast, and the adaptability to solve real problems with clarity.",
     paragraphs: [
-      "I am a Computer Science student at JNTUH University College of Engineering, Hyderabad. My engineering journey is driven by an obsession with understanding how complex systems function—from computer vision pipelines and low-latency network synchronization to deep learning architectures.",
-      "In my projects, I focus on tangible, real-world utility: whether architecting 'Attendify' to automate classroom presence for 50+ students in under 12 seconds using 512-D face embeddings, or simulating sub-micro-radian optical pointing algorithms in 'OptiLign' across turbulent environments.",
-      "Beyond code, I have served as a Class Representative (CR) for over a year, bridging communication between students and faculty, while also contributing to campus events like the QUEST National-Level Technical Symposium. I am eager to apply my technical knowledge and contribute effectively to dynamic engineering teams.",
+      "I am a Computer Science student at JNTUH University College of Engineering, Hyderabad, driven by genuine curiosity about how technology works and how thoughtful problem-solving can make everyday experiences simpler and better.",
+      "As a fast learner, I adapt quickly to new tools, ideas, and environments. I am comfortable stepping into unfamiliar territory, breaking down complex challenges, and staying flexible as goals evolve.",
+      "Beyond academics, serving as a Class Representative (CR) for over a year and volunteering for the QUEST National-Level Technical Symposium has strengthened my communication, teamwork, and reliability. I am eager to bring a positive, adaptable mindset to collaborative engineering teams.",
     ],
     principles: [
       {
         number: "01",
-        title: "Rigorous Fundamentals",
+        title: "Fast Learner",
         description:
-          "Strong grounding in Data Structures, Algorithms, Operating Systems, and DBMS underpins everything from microservices to AI pipelines.",
+          "Quickly grasps new concepts, languages, and workflows—turning unfamiliar challenges into practical, reliable skills.",
       },
       {
         number: "02",
-        title: "Speed with Purpose",
+        title: "Adaptive & Flexible",
         description:
-          "Optimize inference paths and network boundaries. Deliver sub-second responses whether matching biometric embeddings or synchronizing audio.",
+          "Adjusts smoothly to changing priorities, diverse team dynamics, and new technical environments without losing momentum.",
       },
       {
         number: "03",
-        title: "End-to-End Ownership",
+        title: "Curious by Nature",
         description:
-          "From training/integrating vision models with ONNX Runtime to crafting responsive Next.js frontends and PostgreSQL schemas.",
+          "Driven to understand how things work under the hood and continuously looking for cleaner, smarter ways to solve problems.",
       },
       {
         number: "04",
         title: "Collaborative Leadership",
         description:
-          "Clear technical communication, empathy for team members, and proactive coordination built through leadership as Class Representative.",
+          "Clear communication, active listening, and dependable coordination built through serving as Class Representative.",
       },
     ],
     quickFacts: [
