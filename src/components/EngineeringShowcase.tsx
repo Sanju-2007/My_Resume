@@ -448,59 +448,6 @@ export function EngineeringShowcase() {
             </div>
           </div>
         </InteractiveTilt>
-
-        {/* ==============================================================
-            SANJAY'S REAL FOUR MONUMENTAL ENGINEERING STATS
-           ============================================================== */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-6">
-          <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 space-y-2 hover:border-neutral-700 transition-colors">
-            <div className="text-3xl sm:text-5xl font-mono font-bold text-white tracking-tight">
-              8.02<span className="text-lg sm:text-2xl text-cobalt">5</span>
-            </div>
-            <div className="text-xs font-mono uppercase text-neutral-400 font-semibold">
-              JNTUH B.Tech CGPA
-            </div>
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              Computer Science & Engineering at JNTUH University College of Engineering, Hyderabad.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 space-y-2 hover:border-neutral-700 transition-colors">
-            <div className="text-3xl sm:text-5xl font-mono font-bold text-white tracking-tight">
-              &lt;12<span className="text-lg sm:text-2xl text-cobalt">sec</span>
-            </div>
-            <div className="text-xs font-mono uppercase text-neutral-400 font-semibold">
-              Attendify 50+ Faces
-            </div>
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              Batch presence verification using 512-D embeddings and RetinaFace/InsightFace ONNX.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 space-y-2 hover:border-neutral-700 transition-colors">
-            <div className="text-3xl sm:text-5xl font-mono font-bold text-white tracking-tight">
-              18–22<span className="text-lg sm:text-2xl text-emerald-400">nrad</span>
-            </div>
-            <div className="text-xs font-mono uppercase text-neutral-400 font-semibold">
-              OptiLign PAT Precision
-            </div>
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              Sub-micro-radian FSM optical beam alignment backed by 337 passing test suites.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 space-y-2 hover:border-neutral-700 transition-colors">
-            <div className="text-3xl sm:text-5xl font-mono font-bold text-white tracking-tight">
-              976<span className="text-lg sm:text-2xl text-purple-400">/1k</span>
-            </div>
-            <div className="text-xs font-mono uppercase text-neutral-400 font-semibold">
-              Academic Distinction
-            </div>
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              97.6% top-tier score across Mathematics, Physics, and Chemistry in Intermediate Board.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
