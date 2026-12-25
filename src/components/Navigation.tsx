@@ -18,7 +18,7 @@ export function Navigation({ onOpenCommandMenu }: NavigationProps) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ["work", "architecture", "about", "skills", "experience", "contact"];
+      const sections = ["work", "architecture", "about", "skills", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -43,7 +43,6 @@ export function Navigation({ onOpenCommandMenu }: NavigationProps) {
     { name: "Systems", href: "#architecture", id: "architecture" },
     { name: "About", href: "#about", id: "about" },
     { name: "Skills", href: "#skills", id: "skills" },
-    { name: "Experience", href: "#experience", id: "experience" },
     { name: "Contact", href: "#contact", id: "contact" },
   ];
 
@@ -69,9 +68,6 @@ export function Navigation({ onOpenCommandMenu }: NavigationProps) {
             <div className="flex flex-col">
               <span className="text-xs font-semibold tracking-tight text-ink-primary group-hover:text-cobalt transition-colors duration-200">
                 {portfolioData.personal.name}
-              </span>
-              <span className="text-[10px] font-mono text-ink-muted uppercase tracking-wider">
-                SWE · Builder
               </span>
             </div>
           </Link>

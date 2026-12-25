@@ -7,7 +7,6 @@ import { SelectedWork } from "@/components/SelectedWork";
 import { EngineeringShowcase } from "@/components/EngineeringShowcase";
 import { About } from "@/components/About";
 import { TechnicalSkills } from "@/components/TechnicalSkills";
-import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { CommandMenu } from "@/components/CommandMenu";
@@ -47,9 +46,6 @@ export default function Home() {
 
       {/* Technical Skills (01–06) */}
       <TechnicalSkills />
-
-      {/* Experience & Education Timeline */}
-      <ExperienceTimeline />
 
       {/* Memorable Contact Section */}
       <ContactSection />
