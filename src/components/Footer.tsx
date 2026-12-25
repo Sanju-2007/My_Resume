@@ -17,16 +17,11 @@ export function Footer() {
             {portfolioData.personal.monogram}
           </div>
           <span className="text-ink-secondary">
-            © {new Date().getFullYear()} {portfolioData.personal.name}. All rights reserved.
+            {portfolioData.personal.name}. All rights reserved.
           </span>
         </div>
 
         <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span className="text-ink-secondary">Systems Operational</span>
-          </div>
-
           <button
             onClick={scrollToTop}
             className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
