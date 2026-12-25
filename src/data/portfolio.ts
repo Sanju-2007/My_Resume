@@ -345,45 +345,6 @@ export const portfolioData: PortfolioData = {
       liveUrl: "https://github.com/Sanju-2007/Sony",
     },
     {
-      id: "hindsight-ai-memory",
-      title: "Hindsight-Based AI Memory System",
-      tagline: "Long-term episodic retention and personalized contextual retrieval for LLM agents",
-      category: "Artificial Intelligence & RAG",
-      featured: false,
-      layout: "editorial-card",
-      badge: "Active AI Research",
-      year: "2024 – Present",
-      accentColor: "#E11D48",
-      problem:
-        "Standard LLM agents suffer from context window amnesia, losing user preferences, past session context, and factual continuity across recurring interactions.",
-      solution:
-        "Developing a hierarchical memory system that allows LLM-powered agents to retain, retrieve, and synthesize information from past interactions using contextual RAG and semantic vector routing.",
-      contribution:
-        "Designing the memory retention pipeline, vector embedding stores, contextual retrieval heuristics, and evaluating response consistency across long-horizon dialogues.",
-      technologies: [
-        "Python",
-        "LLMs",
-        "RAG",
-        "Vector Embeddings",
-        "LangChain",
-        "FastAPI",
-        "NLP"
-      ],
-      metrics: [
-        { label: "Focus", value: "Long-Term Memory" },
-        { label: "Retrieval", value: "Contextual RAG" },
-        { label: "Status", value: "In Development" },
-      ],
-      keyFeatures: [
-        "Long-term episodic memory indexing for autonomous AI agent architectures",
-        "Contextual retrieval and semantic relevance scoring to prevent conversational hallucination",
-        "Integration with Retrieval-Augmented Generation (RAG) for continuous personalization",
-        "Structured memory pruning and consolidation across multi-session user interactions",
-      ],
-      githubUrl: "https://github.com/Sanju-2007",
-      liveUrl: "https://github.com/Sanju-2007",
-    },
-    {
       id: "sentinelsight-cctv",
       title: "SentinelSight — AI CCTV Surveillance Platform",
       tagline: "Privacy-first temporal incident detection, anonymous tracking, and human-review dashboard",
@@ -533,6 +494,45 @@ export const portfolioData: PortfolioData = {
         flowDescription:
           "Native GPS Bridge -> Cloud Functions v2 Fan-Out -> Authorized Per-Viewer Firestore Feed -> Real-Time Map & SOS",
       },
+    },
+    {
+      id: "hindsight-ai-memory",
+      title: "Hindsight-Based AI Memory System",
+      tagline: "Long-term episodic retention and personalized contextual retrieval for LLM agents",
+      category: "Artificial Intelligence & RAG",
+      featured: false,
+      layout: "editorial-card",
+      badge: "Active AI Research",
+      year: "2024 – Present",
+      accentColor: "#E11D48",
+      problem:
+        "Standard LLM agents suffer from context window amnesia, losing user preferences, past session context, and factual continuity across recurring interactions.",
+      solution:
+        "Developing a hierarchical memory system that allows LLM-powered agents to retain, retrieve, and synthesize information from past interactions using contextual RAG and semantic vector routing.",
+      contribution:
+        "Designing the memory retention pipeline, vector embedding stores, contextual retrieval heuristics, and evaluating response consistency across long-horizon dialogues.",
+      technologies: [
+        "Python",
+        "LLMs",
+        "RAG",
+        "Vector Embeddings",
+        "LangChain",
+        "FastAPI",
+        "NLP"
+      ],
+      metrics: [
+        { label: "Focus", value: "Long-Term Memory" },
+        { label: "Retrieval", value: "Contextual RAG" },
+        { label: "Status", value: "In Development" },
+      ],
+      keyFeatures: [
+        "Long-term episodic memory indexing for autonomous AI agent architectures",
+        "Contextual retrieval and semantic relevance scoring to prevent conversational hallucination",
+        "Integration with Retrieval-Augmented Generation (RAG) for continuous personalization",
+        "Structured memory pruning and consolidation across multi-session user interactions",
+      ],
+      githubUrl: "https://github.com/Sanju-2007",
+      liveUrl: "https://github.com/Sanju-2007",
     },
   ],
 
