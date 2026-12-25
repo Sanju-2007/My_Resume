@@ -211,7 +211,7 @@ export const portfolioData: PortfolioData = {
       year: "2024",
       accentColor: "#315EFB",
       problem:
-        "Manual roll-call in large classrooms wastes 10–15 minutes of lecture time and is prone to proxy attendance, human tracking errors, and tedious administrative reporting.",
+        "Manual classroom roll-call wastes 10–15 minutes per lecture and invites proxy attendance.",
       solution:
         "Engineered an automated AI attendance platform that verifies an entire lecture hall from a single group photograph using deep facial detection, feature extraction, and high-dimensional cosine similarity matching.",
       contribution:
@@ -265,7 +265,7 @@ export const portfolioData: PortfolioData = {
       year: "2024",
       accentColor: "#10B981",
       problem:
-        "Free-space optical communication links offer gigabit/terabit speeds but require sub-micro-radian beam alignment. Evaluating algorithms traditionally requires multi-million dollar optical benches and physical gimbals vulnerable to atmospheric turbulence.",
+        "Free-space optical links require sub-micro-radian alignment, traditionally needing costly optical benches to test under turbulence.",
       solution:
         "Built a modular, physics-based simulation and verification platform for FSOC PAT tracking. Implements an autonomous coarse-to-fine virtual camera tracking pipeline delivering 18–22 nano-radian pointing accuracy without physical gimbals.",
       contribution:
@@ -316,7 +316,7 @@ export const portfolioData: PortfolioData = {
       year: "2024",
       accentColor: "#4F46E5",
       problem:
-        "Synchronized group listening applications suffer from audio desynchronization across heterogeneous devices, awkward voice chat volume collisions, and complex copyrighted audio relay restrictions.",
+        "Group listening apps suffer from cross-device audio drift, voice-over-music collisions, and copyrighted audio relay issues.",
       solution:
         "Engineered a production-grade social listening platform featuring an authoritative PlaybackSyncEngine with micro-drift rate nudging, an automatic WebRTC voice ducking state machine, and zero-copyright server relay.",
       contribution:
@@ -343,6 +343,17 @@ export const portfolioData: PortfolioData = {
       ],
       githubUrl: "https://github.com/Sanju-2007/Sony",
       liveUrl: "https://github.com/Sanju-2007/Sony",
+      architectureDetails: {
+        components: [
+          "Next.js Client SDK",
+          "PlaybackSyncEngine (Clock Drift)",
+          "WebSocket State Room",
+          "LiveKit WebRTC SFU",
+          "Voice Ducking State Machine"
+        ],
+        flowDescription:
+          "Host Playback Event -> WebSocket State Broadcast -> Clock Drift Check (<150ms NOOP / 0.95x–1.05x Nudge) -> LiveKit Voice Activity -> 40% Music Attenuation",
+      },
     },
     {
       id: "sentinelsight-cctv",
@@ -355,7 +366,7 @@ export const portfolioData: PortfolioData = {
       year: "2025",
       accentColor: "#0EA5E9",
       problem:
-        "Conventional CCTV workflows rely on passive recording or invasive biometric databases, making real-time zone monitoring, false-alarm filtering, and auditable human review difficult.",
+        "Conventional CCTV relies on passive footage or invasive biometric databases, creating high false-alarm fatigue.",
       solution:
         "Engineered a modular FastAPI + React + PostgreSQL surveillance platform using RT-DETRv2 and ByteTrack Kalman tracking with temporary camera-local anonymous IDs (Person #101+), face-blurred evidence clips, and natural-language rule parsing.",
       contribution:
@@ -406,7 +417,7 @@ export const portfolioData: PortfolioData = {
       year: "2025",
       accentColor: "#8B5CF6",
       problem:
-        "Toy voice scripts lack structured state management, local memory persistence, and safety confirmations before executing sensitive OS or messaging actions.",
+        "Basic voice scripts lack structured state routing, persistent memory, and safety confirmations for sensitive OS actions.",
       solution:
         "Built Prixy using Python, PySide6, and OpenAI (gpt-4o / gpt-4o-mini) over an asynchronous thread-safe EventBus with SQLite memory, risk-level tool gating, and native macOS Apple Music & WhatsApp Desktop automation.",
       contribution:
@@ -456,7 +467,7 @@ export const portfolioData: PortfolioData = {
       year: "2025",
       accentColor: "#14B8A6",
       problem:
-        "Group location apps often leak coordinates to blocked contacts in client caches or lose location updates when backgrounded on iOS and Android.",
+        "Group location apps often leak coordinates to blocked contacts or lose GPS updates when backgrounded on mobile.",
       solution:
         "Engineered Aura using Flutter, Cloud Firestore, Firebase Functions v2, and custom Swift/Kotlin native bridges implementing an Authorized Per-Viewer Feed so blocked users never receive coordinates.",
       contribution:
@@ -506,7 +517,7 @@ export const portfolioData: PortfolioData = {
       year: "2024 – Present",
       accentColor: "#E11D48",
       problem:
-        "Standard LLM agents suffer from context window amnesia, losing user preferences, past session context, and factual continuity across recurring interactions.",
+        "LLM agents lose user preferences and past session context once conversations exceed the context window.",
       solution:
         "Developing a hierarchical memory system that allows LLM-powered agents to retain, retrieve, and synthesize information from past interactions using contextual RAG and semantic vector routing.",
       contribution:
@@ -533,6 +544,17 @@ export const portfolioData: PortfolioData = {
       ],
       githubUrl: "https://github.com/Sanju-2007",
       liveUrl: "https://github.com/Sanju-2007",
+      architectureDetails: {
+        components: [
+          "Session Working Buffer",
+          "Episodic Vector Store",
+          "Semantic Relevance Scorer",
+          "Contextual RAG Synthesizer",
+          "Memory Pruning Engine"
+        ],
+        flowDescription:
+          "User Interaction -> Session Context Buffer -> Dense Vector Embedding -> Contextual RAG Retrieval -> Consolidated Memory Response",
+      },
     },
   ],
 
