@@ -77,20 +77,6 @@ export function Hero() {
               <span>Download Resume</span>
             </a>
           </div>
-
-          {/* Tech stack ticker / badges */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 text-xs text-ink-muted font-mono">
-            <span className="text-[11px] text-ink-secondary uppercase font-semibold">Focus:</span>
-            <span>AI & Computer Vision</span>
-            <span className="text-ink-border">•</span>
-            <span>FastAPI & Python</span>
-            <span className="text-ink-border">•</span>
-            <span>Next.js & React</span>
-            <span className="text-ink-border">•</span>
-            <span>C++ & DSA</span>
-            <span className="text-ink-border">•</span>
-            <span>Free-Space Optics (OptiLign)</span>
-          </div>
         </div>
 
         {/* Right Column: Personal Portrait Frame (5 cols) */}
@@ -133,12 +119,7 @@ export function Hero() {
       </div>
 
       {/* Minimal Scroll Indicator */}
-      <div className="pt-12 flex items-center justify-between border-t border-ink-border/40 text-xs font-mono text-ink-muted">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-ink-muted/60" />
-          <span>PORTFOLIO // 2025 EDITION</span>
-        </div>
-
+      <div className="pt-12 flex items-center justify-center border-t border-ink-border/40 text-xs font-mono text-ink-muted">
         <a
           href="#work"
           className="group flex items-center gap-2 hover:text-ink-primary transition-colors duration-200"
@@ -147,10 +128,6 @@ export function Hero() {
           <span>SCROLL TO EXPLORE</span>
           <ArrowDown className="w-3.5 h-3.5 animate-bounce group-hover:text-cobalt" />
         </a>
-
-        <div className="hidden sm:block">
-          <span>COORDINATES: 13.0827° N, 80.2707° E</span>
-        </div>
       </div>
     </section>
   );
