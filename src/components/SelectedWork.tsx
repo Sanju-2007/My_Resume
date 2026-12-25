@@ -347,13 +347,13 @@ export function SelectedWork() {
                       : "border-white/15 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8)] hover:border-white/30"
                   }`}
                 >
-                  {/* Full-bleed UI Preview Layer */}
-                  <div className="absolute inset-0">
+                  {/* Full-bleed UI Preview Layer (upper 60% focus) */}
+                  <div className="absolute inset-x-0 top-0 h-[62%]">
                     <ProjectCardVisual project={project} />
                   </div>
 
                   {/* Dark Gradient Scrim for Crisp Editorial Legibility */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06060A] via-[#06060A]/80 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#06060A] via-[#06060A]/90 via-45% to-transparent" />
 
                   {/* Top-Right Counter Pill (01 / 04) */}
                   <div className="absolute top-4 right-4 z-20 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-mono text-neutral-300">
