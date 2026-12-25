@@ -37,11 +37,11 @@ export default function Home() {
       {/* Signature Work Section */}
       <SelectedWork />
 
-      {/* Systems Engineering Showcase */}
-      <EngineeringShowcase />
-
       {/* Editorial About Section */}
       <About />
+
+      {/* Engineering Skills Showcase */}
+      <EngineeringShowcase />
 
       {/* Memorable Contact Section */}
       <ContactSection />
