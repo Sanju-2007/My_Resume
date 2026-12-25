@@ -80,11 +80,6 @@ export function EngineeringShowcase() {
       <div className="max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Editorial Headline & Mission Statement */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/25">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>03 // COMPETENCIES &amp; TECH STACK</span>
-          </div>
-
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
             Engineering Skills.
           </h2>
