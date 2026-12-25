@@ -1,13 +1,13 @@
 "use client";
 
-import React from "react";
-import { ArrowDown, ArrowUpRight, Download, Terminal, Layers } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowDown, Download, User } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { AbstractGraphic } from "./AbstractGraphic";
 import { InteractiveTilt } from "./InteractiveTilt";
 
 export function Hero() {
   const { personal } = portfolioData;
+  const [imageError, setImageError] = useState(false);
 
   return (
     <section
@@ -22,18 +22,12 @@ export function Hero() {
         {/* Left Column: Editorial Typography & Narrative (7 cols) */}
         <div className="lg:col-span-7 flex flex-col items-start space-y-8 pr-0 lg:pr-6">
           
-          {/* Eyebrow Label & Status Badge */}
+          {/* Eyebrow Label */}
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider text-ink-secondary bg-canvas-pure border border-ink-border/80 shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-cobalt animate-ping" />
               {personal.eyebrow}
             </span>
-
-            {/* Subtle Availability Indicator */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>Available for 2025/2026 Roles</span>
-            </div>
           </div>
 
           {/* Name & Headline in Oversized Precision Typography */}
@@ -53,18 +47,14 @@ export function Hero() {
           </p>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-3 gap-6 pt-2 pb-2 border-y border-ink-border/60 w-full max-w-lg">
+          <div className="grid grid-cols-2 gap-6 pt-2 pb-2 border-y border-ink-border/60 w-full max-w-sm">
             <div>
               <div className="text-xl sm:text-2xl font-bold font-mono text-ink-primary">JNTUH</div>
-              <div className="text-[11px] font-mono text-ink-muted uppercase">B.Tech CSE '28</div>
+              <div className="text-[11px] font-mono text-ink-muted uppercase">B.Tech CSE &apos;28</div>
             </div>
             <div>
               <div className="text-xl sm:text-2xl font-bold font-mono text-ink-primary">8.025</div>
               <div className="text-[11px] font-mono text-ink-muted uppercase">Current CGPA</div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-bold font-mono text-cobalt">&lt; 12s</div>
-              <div className="text-[11px] font-mono text-ink-muted uppercase">Attendify 50+ Faces</div>
             </div>
           </div>
 
@@ -103,22 +93,39 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Abstract Systems Graphic & Architectural Card (5 cols) */}
+        {/* Right Column: Personal Portrait Frame (5 cols) */}
         <div className="lg:col-span-5 relative w-full flex flex-col items-center justify-center">
-          <InteractiveTilt maxTilt={6} glareOpacity={0.16} className="w-full">
-            <div className="w-full relative">
-              <AbstractGraphic />
+          <InteractiveTilt maxTilt={5} glareOpacity={0.14} className="w-full max-w-md">
+            <div className="relative aspect-[4/5] w-full rounded-3xl border border-ink-border/80 bg-canvas-pure p-3 shadow-card overflow-hidden">
+              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-canvas-subtle border border-ink-border/60 flex items-center justify-center">
+                {!imageError ? (
+                  <img
+                    src="/profile.jpg"
+                    alt={personal.name}
+                    onError={() => setImageError(true)}
+                    className="w-full h-full object-cover object-center"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center text-center p-8 space-y-4">
+                    <div className="w-20 h-20 rounded-2xl bg-ink-primary text-canvas flex items-center justify-center shadow-card">
+                      <User className="w-9 h-9 stroke-[1.5]" />
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-sm font-semibold text-ink-primary">
+                        {personal.preferredName}
+                      </div>
+                      <p className="text-xs font-mono text-ink-muted leading-relaxed max-w-[220px]">
+                        Add your photo at <code className="text-ink-primary">public/profile.jpg</code> to display it here.
+                      </p>
+                    </div>
+                  </div>
+                )}
 
-              {/* Subtle decorative code snippet tag */}
-              <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-ink-muted px-2">
-                <span className="flex items-center gap-1.5">
-                  <Terminal className="w-3 h-3 text-cobalt" />
-                  <span>retinaface.detect_multi()</span>
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Layers className="w-3 h-3 text-ink-secondary" />
-                  <span>insightface.512d: ok</span>
-                </span>
+                {/* Subtle Editorial Caption Strip */}
+                <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-canvas-pure/85 backdrop-blur-md border border-ink-border/60 flex items-center justify-between text-[11px] font-mono text-ink-secondary">
+                  <span className="font-semibold text-ink-primary">{personal.monogram}</span>
+                  <span>Hyderabad, India</span>
+                </div>
               </div>
             </div>
           </InteractiveTilt>
