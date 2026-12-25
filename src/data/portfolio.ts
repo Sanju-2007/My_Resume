@@ -383,6 +383,157 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/Sanju-2007",
       liveUrl: "https://github.com/Sanju-2007",
     },
+    {
+      id: "sentinelsight-cctv",
+      title: "SentinelSight — AI CCTV Surveillance Platform",
+      tagline: "Privacy-first temporal incident detection, anonymous tracking, and human-review dashboard",
+      category: "Computer Vision & Security Systems",
+      featured: true,
+      layout: "dark-showcase",
+      badge: "AI Surveillance",
+      year: "2025",
+      accentColor: "#0EA5E9",
+      problem:
+        "Conventional CCTV workflows rely on passive recording or invasive biometric databases, making real-time zone monitoring, false-alarm filtering, and auditable human review difficult.",
+      solution:
+        "Engineered a modular FastAPI + React + PostgreSQL surveillance platform using RT-DETRv2 and ByteTrack Kalman tracking with temporary camera-local anonymous IDs (Person #101+), face-blurred evidence clips, and natural-language rule parsing.",
+      contribution:
+        "Built the video ingestion & RTSP worker pipeline, integrated RT-DETRv2/ByteTrack anonymous tracking, temporal zone rules, and RBAC + JWT security audit trails.",
+      technologies: [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "RT-DETRv2",
+        "ByteTrack",
+        "OpenCV"
+      ],
+      metrics: [
+        { label: "Tracking", value: "Anonymous IDs" },
+        { label: "Detection", value: "RT-DETRv2" },
+        { label: "Security", value: "RBAC + JWT" },
+      ],
+      keyFeatures: [
+        "RT-DETRv2 & ByteTrack Kalman tracking with camera-local anonymous IDs—zero biometric database",
+        "Temporal event engine evaluating polygon zones, dwell duration, RTMPose keypoints, and VideoMAE cues",
+        "Natural-language smart rules compiled into Pydantic-validated queries requiring admin approval",
+        "Evidence capture with face-blurred thumbnails, pre/post H.264 clips, and immutable security audit logs",
+      ],
+      githubUrl: "https://github.com/Sanju-2007/sentinelsight-cctv",
+      liveUrl: "https://github.com/Sanju-2007/sentinelsight-cctv",
+      architectureDetails: {
+        components: [
+          "RTSP / Video Ingestion Worker",
+          "RT-DETRv2 + ByteTrack Tracker",
+          "Temporal Zone Event Engine",
+          "Face-Blurred Evidence Store",
+          "FastAPI + PostgreSQL RBAC"
+        ],
+        flowDescription:
+          "RTSP / MP4 Stream -> RT-DETRv2 + ByteTrack (Anonymous ID) -> Temporal Zone Rules -> Face-Blurred Clip -> Human Review Queue",
+      },
+    },
+    {
+      id: "bubble-prixy",
+      title: "Prixy (Bubble) — Personal AI Voice Assistant",
+      tagline: "Cross-platform voice AI companion with layered EventBus, risk-gated tools, and macOS automation",
+      category: "Desktop AI & Voice Automation",
+      featured: true,
+      layout: "editorial-card",
+      badge: "Voice AI",
+      year: "2025",
+      accentColor: "#8B5CF6",
+      problem:
+        "Toy voice scripts lack structured state management, local memory persistence, and safety confirmations before executing sensitive OS or messaging actions.",
+      solution:
+        "Built Prixy using Python, PySide6, and OpenAI (gpt-4o / gpt-4o-mini) over an asynchronous thread-safe EventBus with SQLite memory, risk-level tool gating, and native macOS Apple Music & WhatsApp Desktop automation.",
+      contribution:
+        "Designed the decoupled EventBus architecture, multi-level risk confirmation pipeline, SQLite memory store, and dark translucent PySide6 voice orb UI.",
+      technologies: [
+        "Python",
+        "PySide6",
+        "OpenAI API",
+        "SQLite",
+        "AppleScript",
+        "EventBus",
+        "macOS Tray"
+      ],
+      metrics: [
+        { label: "AI Brain", value: "GPT-4o Tools" },
+        { label: "Safety", value: "3-Tier Risk" },
+        { label: "Memory", value: "SQLite Local" },
+      ],
+      keyFeatures: [
+        "Decoupled asynchronous EventBus connecting PySide6 UI, voice capture, and tool execution",
+        "Multi-level risk security (Low / Medium / High) intercepting sensitive actions like calls for confirmation",
+        "Native Apple Music playback/search control and WhatsApp messaging/call automation on macOS",
+        "Dark translucent glass desktop window with animated voice orb, chat history, and System Tray",
+      ],
+      githubUrl: "https://github.com/Sanju-2007/Bubble",
+      liveUrl: "https://github.com/Sanju-2007/Bubble",
+      architectureDetails: {
+        components: [
+          "PySide6 Glass Voice Orb UI",
+          "Thread-Safe EventBus",
+          "OpenAI Multi-Step Reasoner",
+          "Risk-Gated Tool Dispatcher",
+          "SQLite Local Memory"
+        ],
+        flowDescription:
+          "Voice Turn -> Speech Transcription -> OpenAI Tool Planner -> Risk Gate Check -> macOS AppleScript / Memory DB",
+      },
+    },
+    {
+      id: "aura-mine",
+      title: "Aura — Privacy-First Live Location Sharing",
+      tagline: "Real-time group location sharing with per-viewer feed isolation and native background tracking",
+      category: "Mobile Systems & Cloud Architecture",
+      featured: true,
+      layout: "asymmetric-split",
+      badge: "Flutter + Native",
+      year: "2025",
+      accentColor: "#14B8A6",
+      problem:
+        "Group location apps often leak coordinates to blocked contacts in client caches or lose location updates when backgrounded on iOS and Android.",
+      solution:
+        "Engineered Aura using Flutter, Cloud Firestore, Firebase Functions v2, and custom Swift/Kotlin native bridges implementing an Authorized Per-Viewer Feed so blocked users never receive coordinates.",
+      contribution:
+        "Implemented native iOS CoreLocation recovery (Swift) and Android Fused Location Foreground Service (Kotlin), strict firestore.rules, and hold-to-send SOS Cloud Functions.",
+      technologies: [
+        "Flutter",
+        "Dart",
+        "Swift",
+        "Kotlin",
+        "Firebase Functions",
+        "Firestore",
+        "Google Maps SDK"
+      ],
+      metrics: [
+        { label: "Privacy", value: "Per-Viewer Feed" },
+        { label: "Bridges", value: "Swift + Kotlin" },
+        { label: "Alerts", value: "Hold-to-SOS" },
+      ],
+      keyFeatures: [
+        "Authorized Per-Viewer Feed architecture enforced by strict Firestore security rules",
+        "Custom Swift CoreLocation recovery (iOS) and Kotlin Foreground Service (Android)",
+        "Firebase Cloud Functions v2 (TypeScript) for location fan-out and instant FCM/APNs SOS alerts",
+        "Google Maps SDK & Routes integration with Rive onboarding animations and SHA-256 contact matching",
+      ],
+      githubUrl: "https://github.com/Sanju-2007/mine",
+      liveUrl: "https://github.com/Sanju-2007/mine",
+      architectureDetails: {
+        components: [
+          "Flutter UI & Rive Animations",
+          "Swift CoreLocation Bridge",
+          "Kotlin Foreground Service",
+          "Firebase Functions v2 Fan-Out",
+          "Firestore Per-Viewer Rules"
+        ],
+        flowDescription:
+          "Native GPS Bridge -> Cloud Functions v2 Fan-Out -> Authorized Per-Viewer Firestore Feed -> Real-Time Map & SOS",
+      },
+    },
   ],
 
   skills: [

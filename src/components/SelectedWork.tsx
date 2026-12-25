@@ -18,7 +18,10 @@ import {
   Camera,
   Github,
   Layers,
+  MapPin,
   Mic,
+  Shield,
+  Sparkles,
   Target,
 } from "lucide-react";
 import { portfolioData, Project } from "@/data/portfolio";
@@ -119,6 +122,103 @@ export function ProjectCardVisual({ project }: { project: Project }) {
               />
             )
           )}
+        </div>
+      </div>
+    );
+  }
+
+  if (project.id === "sentinelsight-cctv") {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#071A26] via-[#0C2C40] to-[#050A0E] p-5 flex flex-col justify-between">
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 25% 25%, rgba(14,165,233,0.5), transparent 55%)",
+          }}
+        />
+        <div className="relative z-10 flex items-center gap-2 text-[11px] font-mono text-sky-200/85">
+          <Shield className="w-3.5 h-3.5 text-sky-400" />
+          <span>RT-DETRv2 · BYTETRACK ANONYMOUS</span>
+        </div>
+
+        <div className="relative z-10 grid grid-cols-2 gap-2.5 my-auto py-3">
+          {[
+            { id: "Person #101", status: "Zone A · Normal" },
+            { id: "Person #102", status: "Dwell · Flagged" },
+            { id: "Privacy Mode", status: "Faces Blurred" },
+            { id: "Audit Log", status: "RBAC + JWT" },
+          ].map((box, idx) => (
+            <div
+              key={idx}
+              className="rounded-xl border border-sky-400/30 bg-sky-950/50 p-2.5"
+            >
+              <div className="text-[10px] font-mono text-sky-300">{box.id}</div>
+              <div className="text-xs font-mono font-bold text-white mt-0.5">
+                {box.status}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (project.id === "bubble-prixy") {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#1B1035] via-[#2C1654] to-[#0B0714] p-5 flex flex-col justify-between">
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 50% 45%, rgba(139,92,246,0.55), transparent 55%)",
+          }}
+        />
+        <div className="relative z-10 flex items-center gap-2 text-[11px] font-mono text-violet-200/85">
+          <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+          <span>PRIXY EVENTBUS · VOICE AI</span>
+        </div>
+
+        <div className="relative z-10 flex items-center justify-center my-auto py-3">
+          <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-violet-600 via-fuchsia-500 to-sky-400 p-[2px] shadow-[0_0_32px_rgba(139,92,246,0.65)]">
+            <div className="w-full h-full rounded-full bg-[#130B24] flex items-center justify-center text-[11px] font-mono text-violet-200">
+              GPT-4o
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.id === "aura-mine") {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#062220] via-[#0A3531] to-[#040E0D] p-5 flex flex-col justify-between">
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 65% 35%, rgba(20,184,166,0.5), transparent 55%)",
+          }}
+        />
+        <div className="relative z-10 flex items-center gap-2 text-[11px] font-mono text-teal-200/85">
+          <MapPin className="w-3.5 h-3.5 text-teal-400" />
+          <span>PER-VIEWER FEED · SWIFT &amp; KOTLIN</span>
+        </div>
+
+        <div className="relative z-10 space-y-2 my-auto py-2">
+          {[
+            { label: "iOS CoreLocation", val: "Background Active" },
+            { label: "Android Fused GPS", val: "Foreground Svc" },
+            { label: "Firestore Rules", val: "Blocked Isolated" },
+          ].map((row, idx) => (
+            <div
+              key={idx}
+              className="rounded-xl border border-teal-400/25 bg-teal-950/50 px-3 py-2 flex items-center justify-between text-xs font-mono"
+            >
+              <span className="text-teal-300">{row.label}</span>
+              <span className="text-white font-semibold">{row.val}</span>
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -484,7 +584,7 @@ export function SelectedWork() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-[#050505] text-white h-[360vh]"
+      className="relative bg-[#050505] text-white h-[540vh]"
     >
       {/* Sticky Pinned Stage: stays on Selected Work while scrolling through all projects 01 -> 04 */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between px-6 sm:px-8 lg:px-12 pt-20 pb-8">
