@@ -8,7 +8,6 @@ import { EngineeringShowcase } from "@/components/EngineeringShowcase";
 import { About } from "@/components/About";
 import { TechnicalSkills } from "@/components/TechnicalSkills";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
-import { CurrentFocus } from "@/components/CurrentFocus";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { CommandMenu } from "@/components/CommandMenu";
@@ -51,9 +50,6 @@ export default function Home() {
 
       {/* Experience & Education Timeline */}
       <ExperienceTimeline />
-
-      {/* Current Focus & Technical Interests */}
-      <CurrentFocus />
 
       {/* Memorable Contact Section */}
       <ContactSection />

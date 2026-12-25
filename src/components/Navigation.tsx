@@ -18,7 +18,7 @@ export function Navigation({ onOpenCommandMenu }: NavigationProps) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ["work", "architecture", "about", "skills", "experience", "focus", "contact"];
+      const sections = ["work", "architecture", "about", "skills", "experience", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
