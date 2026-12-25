@@ -6,7 +6,6 @@ import { Hero } from "@/components/Hero";
 import { SelectedWork } from "@/components/SelectedWork";
 import { EngineeringShowcase } from "@/components/EngineeringShowcase";
 import { About } from "@/components/About";
-import { TechnicalSkills } from "@/components/TechnicalSkills";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { CommandMenu } from "@/components/CommandMenu";
@@ -43,9 +42,6 @@ export default function Home() {
 
       {/* Editorial About Section */}
       <About />
-
-      {/* Technical Skills (01–06) */}
-      <TechnicalSkills />
 
       {/* Memorable Contact Section */}
       <ContactSection />

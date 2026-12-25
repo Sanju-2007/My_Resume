@@ -18,7 +18,7 @@ export function Navigation({ onOpenCommandMenu }: NavigationProps) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ["work", "architecture", "about", "skills", "contact"];
+      const sections = ["work", "skills", "about", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -40,9 +40,8 @@ export function Navigation({ onOpenCommandMenu }: NavigationProps) {
 
   const navLinks = [
     { name: "Work", href: "#work", id: "work" },
-    { name: "Systems", href: "#architecture", id: "architecture" },
-    { name: "About", href: "#about", id: "about" },
     { name: "Skills", href: "#skills", id: "skills" },
+    { name: "About", href: "#about", id: "about" },
     { name: "Contact", href: "#contact", id: "contact" },
   ];
 
