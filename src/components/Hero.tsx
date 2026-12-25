@@ -123,7 +123,7 @@ export function Hero() {
 
                 {/* Subtle Editorial Caption Strip */}
                 <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-canvas-pure/85 backdrop-blur-md border border-ink-border/60 flex items-center justify-between text-[11px] font-mono text-ink-secondary">
-                  <span className="font-semibold text-ink-primary">{personal.monogram}</span>
+                  <span className="font-semibold text-ink-primary">G S K Sanjay Varma</span>
                   <span>Hyderabad, India</span>
                 </div>
               </div>
