@@ -112,19 +112,19 @@ export function EngineeringShowcase() {
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/25">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>ENGINEERING ARCHITECTURE // G S K SANJAY VARMA</span>
+            <span>HOW I BUILD // G S K SANJAY VARMA</span>
           </div>
 
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
-            Engineered for Extreme Performance.
+            Practical, Well-Structured Software.
           </h2>
 
           <p className="text-xl sm:text-2xl font-serif italic text-neutral-400 font-normal leading-relaxed">
-            From low-level distributed systems to intuitive, fault-tolerant software.
+            Focused on clear architecture, reliable performance, and real-world utility.
           </p>
 
           <p className="text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto leading-relaxed pt-2">
-            I don’t just write code—I architect resilient digital systems where zero-copy data pipelines, disciplined state models, and thoughtful user interaction converge.
+            From computer vision microservices in Python and FastAPI to responsive full-stack web apps in Next.js and PostgreSQL, I focus on writing clean, maintainable code.
           </p>
 
           {/* Interactive Mode Toggle Bar */}
@@ -138,7 +138,7 @@ export function EngineeringShowcase() {
               }`}
             >
               <MoveHorizontal className="w-3.5 h-3.5" />
-              <span>Standard vs Sanjay's Architecture</span>
+              <span>Manual vs Automated</span>
             </button>
 
             <button
@@ -150,7 +150,7 @@ export function EngineeringShowcase() {
               }`}
             >
               <Zap className="w-3.5 h-3.5" />
-              <span>Distributed Concurrency Matrix</span>
+              <span>Interactive Node Grid</span>
             </button>
 
             <button
@@ -162,7 +162,7 @@ export function EngineeringShowcase() {
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
-              <span>Engineering Stack DNA</span>
+              <span>Core Tech Stack</span>
             </button>
           </div>
         </div>
@@ -179,17 +179,17 @@ export function EngineeringShowcase() {
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 <span className="ml-2 text-neutral-300 font-medium hidden sm:inline">
-                  sanjay.engineering // architecture.runtime
+                  sanjay.dev // engineering.notes
                 </span>
               </div>
 
               <div className="flex items-center gap-3 text-neutral-400 text-[11px]">
                 <span className="flex items-center gap-1.5 text-emerald-400">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                  CONSENSUS: QUORUM_REACHED
+                  ATTENDIFY · OPTILIGN · SONY
                 </span>
                 <span className="hidden md:inline text-neutral-600">•</span>
-                <span className="hidden md:inline">TAIL_LATENCY: 1.8ms</span>
+                <span className="hidden md:inline">JNTUH CSE</span>
               </div>
             </div>
 
@@ -201,94 +201,92 @@ export function EngineeringShowcase() {
               className="relative w-full aspect-[16/10] min-h-[380px] sm:min-h-[460px] bg-black overflow-hidden select-none cursor-crosshair"
             >
               {/* --------------------------------------------------------
-                  VIEW 1: STANDARD DEV vs SANJAY'S ARCHITECTURE SLIDER
+                  VIEW 1: MANUAL WORKFLOWS vs AUTOMATED SOFTWARE SLIDER
                  -------------------------------------------------------- */}
               {viewMode === "comparison" && (
                 <div className="relative w-full h-full">
-                  {/* Right Side: SANJAY'S ENGINEERING STANDARD */}
+                  {/* Right Side: AUTOMATED ENGINEERING APPROACH */}
                   <div className="absolute inset-0 bg-[#080B14] flex flex-col justify-between p-6 sm:p-12">
                     {/* Ambient back-glow inside right panel */}
                     <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-72 h-72 rounded-full bg-cobalt/25 blur-3xl pointer-events-none" />
 
-                    <div className="relative z-10 flex items-center justify-between text-xs font-mono text-neutral-400">
-                      <span className="text-cobalt font-bold tracking-widest flex items-center gap-2">
+                    <div className="relative z-10 flex items-center justify-end text-xs font-mono text-neutral-400">
+                      <span className="text-cobalt font-bold tracking-widest flex items-center gap-2 whitespace-nowrap">
                         <span className="w-2 h-2 rounded-full bg-cobalt animate-ping" />
-                        SANJAY'S ARCHITECTURE
+                        MY ENGINEERING APPROACH
                       </span>
-                      <span className="text-neutral-500 hidden sm:inline">HIGH-CONCURRENCY // ZERO-COPY</span>
                     </div>
 
                     <div className="relative z-10 max-w-md ml-auto text-right space-y-3">
                       <div className="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cobalt text-white font-bold">
-                        PRODUCTION-GRADE RIGOR
+                        APPLIED SOFTWARE
                       </div>
-                      <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[0_0_25px_rgba(49,94,251,0.5)]">
-                        Zero-Copy Systems & Sub-2ms Tail Latency
+                      <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[0_0_25px_rgba(49,94,251,0.45)]">
+                        Automated AI &amp; Web Pipelines
                       </h3>
                       <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans">
-                        Raft consensus replication, memory-mapped sequential segment ring buffers, indexed database queries, and local-first CRDT state sync.
+                        FastAPI facial recognition with ONNX Runtime, structured PostgreSQL schemas via Prisma, and clean Next.js interfaces that save real time.
                       </p>
 
                       <div className="grid grid-cols-3 gap-2 pt-2 text-left">
                         <div className="p-2.5 rounded-lg bg-neutral-900/80 border border-cobalt/40 backdrop-blur-sm">
-                          <div className="text-[10px] font-mono text-cobalt uppercase">p99 Latency</div>
-                          <div className="text-base font-mono font-bold text-white">1.8 ms</div>
+                          <div className="text-[10px] font-mono text-cobalt uppercase">Attendify 50+</div>
+                          <div className="text-base font-mono font-bold text-white">&lt; 12 sec</div>
                         </div>
                         <div className="p-2.5 rounded-lg bg-neutral-900/80 border border-cobalt/40 backdrop-blur-sm">
-                          <div className="text-[10px] font-mono text-cobalt uppercase">Memory</div>
-                          <div className="text-base font-mono font-bold text-white">&lt;24 MB</div>
+                          <div className="text-[10px] font-mono text-cobalt uppercase">OptiLign</div>
+                          <div className="text-base font-mono font-bold text-white">337 Tests</div>
                         </div>
                         <div className="p-2.5 rounded-lg bg-neutral-900/80 border border-cobalt/40 backdrop-blur-sm">
-                          <div className="text-[10px] font-mono text-cobalt uppercase">Resilience</div>
-                          <div className="text-base font-mono font-bold text-emerald-400">3/3 Quorum</div>
+                          <div className="text-[10px] font-mono text-cobalt uppercase">Sony Sync</div>
+                          <div className="text-base font-mono font-bold text-emerald-400">&lt; 150 ms</div>
                         </div>
                       </div>
                     </div>
 
                     <div className="relative z-10 flex justify-end text-[11px] font-mono text-neutral-500">
-                      DRAG SLIDER TO REVEAL CONTRAST ➔
+                      DRAG SLIDER TO COMPARE ➔
                     </div>
                   </div>
 
-                  {/* Left Side: CONVENTIONAL UNOPTIMIZED DEVELOPMENT */}
+                  {/* Left Side: MANUAL WORKFLOWS */}
                   <div
                     className="absolute inset-0 bg-[#141414] border-r-2 border-white flex flex-col justify-between p-6 sm:p-12 overflow-hidden shadow-2xl transition-all"
                     style={{ width: `${sliderPos}%` }}
                   >
-                    <div className="flex items-center justify-between text-xs font-mono text-neutral-500">
-                      <span className="font-semibold tracking-wider">CONVENTIONAL CODE</span>
-                      <span className="hidden sm:inline">HIGH GC PAUSES // BLOAT</span>
+                    <div className="flex items-center justify-between text-xs font-mono text-neutral-500 whitespace-nowrap">
+                      <span className="font-semibold tracking-wider">MANUAL WORKFLOWS</span>
                     </div>
 
-                    <div className="max-w-md space-y-3 opacity-75">
+                    <div className="max-w-md space-y-3 opacity-80">
                       <div className="inline-block px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-400">
-                        UNOPTIMIZED PATTERNS
+                        BEFORE AUTOMATION
                       </div>
                       <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-300">
-                        Ordinary Fragile Code
+                        Slow &amp; Error-Prone Processes
                       </h3>
                       <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans">
-                        Unindexed database table scans, heavy garbage collection pauses, blocking event loops, and network dropouts causing UI state desync.
+                        Manual classroom roll-calls taking 10–15 minutes, proxy attendance risks, and disconnected spreadsheets with no automated alerts.
                       </p>
 
                       <div className="grid grid-cols-3 gap-2 pt-2">
                         <div className="p-2.5 rounded-lg bg-neutral-900/60 border border-neutral-800">
-                          <div className="text-[10px] font-mono text-neutral-500 uppercase">p99 Latency</div>
-                          <div className="text-base font-mono font-bold text-neutral-400">180 ms</div>
+                          <div className="text-[10px] font-mono text-neutral-500 uppercase">Roll Call</div>
+                          <div className="text-base font-mono font-bold text-neutral-400">10–15 min</div>
                         </div>
                         <div className="p-2.5 rounded-lg bg-neutral-900/60 border border-neutral-800">
-                          <div className="text-[10px] font-mono text-neutral-500 uppercase">Memory</div>
-                          <div className="text-base font-mono font-bold text-neutral-400">450 MB</div>
+                          <div className="text-[10px] font-mono text-neutral-500 uppercase">Tracking</div>
+                          <div className="text-base font-mono font-bold text-neutral-400">Manual</div>
                         </div>
                         <div className="p-2.5 rounded-lg bg-neutral-900/60 border border-neutral-800">
-                          <div className="text-[10px] font-mono text-neutral-500 uppercase">Resilience</div>
-                          <div className="text-base font-mono font-bold text-rose-400">Fragile SPOF</div>
+                          <div className="text-[10px] font-mono text-neutral-500 uppercase">Alerts</div>
+                          <div className="text-base font-mono font-bold text-rose-400">None</div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-[11px] font-mono text-neutral-600">
-                      HIGH NETWORK OVERHEAD
+                    <div className="text-[11px] font-mono text-neutral-600 whitespace-nowrap">
+                      TIME-CONSUMING &amp; REPETITIVE
                     </div>
                   </div>
 
@@ -307,7 +305,7 @@ export function EngineeringShowcase() {
               )}
 
               {/* --------------------------------------------------------
-                  VIEW 2: DISTRIBUTED CONCURRENCY & TELEMETRY MATRIX
+                  VIEW 2: INTERACTIVE NODE GRID
                  -------------------------------------------------------- */}
               {viewMode === "matrix" && (
                 <div className="relative w-full h-full p-6 sm:p-10 flex flex-col justify-between bg-black">
@@ -315,9 +313,9 @@ export function EngineeringShowcase() {
                   <div className="flex items-center justify-between text-xs font-mono text-neutral-400 z-10">
                     <span className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
-                      CONCURRENCY DISPATCH MATRIX // 2,560 ACTIVE WORKERS
+                      INTERACTIVE NODE GRID // MODULAR WORKFLOW
                     </span>
-                    <span>MOVE CURSOR TO ROUTE TELEMETRY PACKETS</span>
+                    <span className="hidden sm:inline">MOVE CURSOR TO EXPLORE</span>
                   </div>
 
                   {/* Worker Nodes Grid Simulation */}
@@ -332,7 +330,7 @@ export function EngineeringShowcase() {
                       const dy = nodeY - mousePos.y;
                       const dist = Math.sqrt(dx * dx + dy * dy);
 
-                      // Radial falloff: nodes near cursor illuminate as active workers
+                      // Radial falloff: nodes near cursor illuminate
                       const intensity = Math.max(0, 1 - dist / 28);
                       const glowColor =
                         intensity > 0.6
@@ -361,31 +359,31 @@ export function EngineeringShowcase() {
                   {/* Foreground Content */}
                   <div className="relative z-10 max-w-lg space-y-3 pointer-events-none">
                     <div className="text-xs font-mono uppercase tracking-widest text-cobalt font-bold">
-                      Microsecond Packet Dispatch // Non-Blocking I/O
+                      Modular Design // Clean Interfaces
                     </div>
                     <h3 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-                      Compute on Demand.
+                      Connected Components.
                     </h3>
                     <p className="text-sm text-neutral-300 leading-relaxed font-sans">
-                      Concurrency pipelines dynamically route incoming socket streams across lightweight worker pools without thread pool starvation or lock contention.
+                      Breaking complex problems—like multi-face recognition, optical beam tracking, or WebRTC audio sync—into clear, testable services that work reliably together.
                     </p>
                   </div>
 
                   <div className="relative z-10 flex items-center justify-between text-xs font-mono text-neutral-400 border-t border-neutral-900 pt-3">
-                    <span>COORDINATOR DISPATCH: [{mousePos.x.toFixed(0)}%, {mousePos.y.toFixed(0)}%]</span>
-                    <span className="text-emerald-400 font-bold">QUORUM: HEALTHY (3/3 NODES)</span>
+                    <span>CURSOR: [{mousePos.x.toFixed(0)}%, {mousePos.y.toFixed(0)}%]</span>
+                    <span className="text-emerald-400 font-bold">FASTAPI · NEXT.JS · POSTGRESQL</span>
                   </div>
                 </div>
               )}
 
               {/* --------------------------------------------------------
-                  VIEW 3: 4-LAYER ENGINEERING STACK DNA
+                  VIEW 3: 4-LAYER CORE TECH STACK
                  -------------------------------------------------------- */}
               {viewMode === "layers" && (
                 <div className="relative w-full h-full p-6 sm:p-10 flex flex-col justify-between bg-black">
                   <div className="flex items-center justify-between text-xs font-mono text-neutral-400 z-10">
-                    <span>FULL-STACK ENGINEERING DNA // 4 CORE DOMAINS</span>
-                    <span>CLICK LAYER TO INSPECT TECHNICAL COMPETENCIES</span>
+                    <span>CORE TECH STACK // 4 FOCUS AREAS</span>
+                    <span className="hidden sm:inline">CLICK A LAYER TO INSPECT</span>
                   </div>
 
                   {/* Layer Selector Tabs */}
