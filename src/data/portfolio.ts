@@ -306,56 +306,6 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
-      id: "sony-presence",
-      title: "Sony — Social Listening & Presence Platform",
-      tagline: "Cross-platform synchronized music listening with low-latency WebRTC voice rooms",
-      category: "Real-Time Systems & Web Applications",
-      featured: true,
-      layout: "asymmetric-split",
-      badge: "Real-Time Web Platform",
-      year: "2024",
-      accentColor: "#4F46E5",
-      problem:
-        "Group listening apps suffer from cross-device audio drift, voice-over-music collisions, and copyrighted audio relay issues.",
-      solution:
-        "Engineered a production-grade social listening platform featuring an authoritative PlaybackSyncEngine with micro-drift rate nudging, an automatic WebRTC voice ducking state machine, and zero-copyright server relay.",
-      contribution:
-        "Designed the clock drift compensation algorithm, integrated LiveKit WebRTC SFU for low-latency voice, and implemented the 'Sing Together' exponential audio ducking state machine.",
-      technologies: [
-        "TypeScript",
-        "Next.js",
-        "Node.js",
-        "LiveKit WebRTC",
-        "WebSockets",
-        "Tailwind CSS",
-        "State Machines"
-      ],
-      metrics: [
-        { label: "Micro-Drift Sync", value: "< 150 ms" },
-        { label: "Voice Attenuation", value: "40% @ 150ms" },
-        { label: "Copyright Relay", value: "0 Bytes" },
-      ],
-      keyFeatures: [
-        "Authoritative playback sync engine with adaptive 0.95x/1.05x speed nudging for drift under 800ms",
-        "Audio ducking state machine: automatically attenuates music to 40% with 800ms speech hold during voice activity",
-        "Realtime voice rooms powered by LiveKit WebRTC SFU with high audio fidelity",
-        "Zero-copyright architecture: client devices drive playback directly via authorized provider SDKs",
-      ],
-      githubUrl: "https://github.com/Sanju-2007/Sony",
-      liveUrl: "https://github.com/Sanju-2007/Sony",
-      architectureDetails: {
-        components: [
-          "Next.js Client SDK",
-          "PlaybackSyncEngine (Clock Drift)",
-          "WebSocket State Room",
-          "LiveKit WebRTC SFU",
-          "Voice Ducking State Machine"
-        ],
-        flowDescription:
-          "Host Playback Event -> WebSocket State Broadcast -> Clock Drift Check (<150ms NOOP / 0.95x–1.05x Nudge) -> LiveKit Voice Activity -> 40% Music Attenuation",
-      },
-    },
-    {
       id: "sentinelsight-cctv",
       title: "SentinelSight — AI CCTV Surveillance Platform",
       tagline: "Privacy-first temporal incident detection, anonymous tracking, and human-review dashboard",
@@ -504,6 +454,56 @@ export const portfolioData: PortfolioData = {
         ],
         flowDescription:
           "Native GPS Bridge -> Cloud Functions v2 Fan-Out -> Authorized Per-Viewer Firestore Feed -> Real-Time Map & SOS",
+      },
+    },
+    {
+      id: "sony-presence",
+      title: "Sony — Social Listening & Presence Platform",
+      tagline: "Cross-platform synchronized music listening with low-latency WebRTC voice rooms",
+      category: "Real-Time Systems & Web Applications",
+      featured: true,
+      layout: "asymmetric-split",
+      badge: "Real-Time Web Platform",
+      year: "2024",
+      accentColor: "#4F46E5",
+      problem:
+        "Group listening apps suffer from cross-device audio drift, voice-over-music collisions, and copyrighted audio relay issues.",
+      solution:
+        "Engineered a production-grade social listening platform featuring an authoritative PlaybackSyncEngine with micro-drift rate nudging, an automatic WebRTC voice ducking state machine, and zero-copyright server relay.",
+      contribution:
+        "Designed the clock drift compensation algorithm, integrated LiveKit WebRTC SFU for low-latency voice, and implemented the 'Sing Together' exponential audio ducking state machine.",
+      technologies: [
+        "TypeScript",
+        "Next.js",
+        "Node.js",
+        "LiveKit WebRTC",
+        "WebSockets",
+        "Tailwind CSS",
+        "State Machines"
+      ],
+      metrics: [
+        { label: "Micro-Drift Sync", value: "< 150 ms" },
+        { label: "Voice Attenuation", value: "40% @ 150ms" },
+        { label: "Copyright Relay", value: "0 Bytes" },
+      ],
+      keyFeatures: [
+        "Authoritative playback sync engine with adaptive 0.95x/1.05x speed nudging for drift under 800ms",
+        "Audio ducking state machine: automatically attenuates music to 40% with 800ms speech hold during voice activity",
+        "Realtime voice rooms powered by LiveKit WebRTC SFU with high audio fidelity",
+        "Zero-copyright architecture: client devices drive playback directly via authorized provider SDKs",
+      ],
+      githubUrl: "https://github.com/Sanju-2007/Sony",
+      liveUrl: "https://github.com/Sanju-2007/Sony",
+      architectureDetails: {
+        components: [
+          "Next.js Client SDK",
+          "PlaybackSyncEngine (Clock Drift)",
+          "WebSocket State Room",
+          "LiveKit WebRTC SFU",
+          "Voice Ducking State Machine"
+        ],
+        flowDescription:
+          "Host Playback Event -> WebSocket State Broadcast -> Clock Drift Check (<150ms NOOP / 0.95x–1.05x Nudge) -> LiveKit Voice Activity -> 40% Music Attenuation",
       },
     },
     {
