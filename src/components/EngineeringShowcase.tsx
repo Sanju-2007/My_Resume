@@ -12,7 +12,6 @@ import {
   Database,
   Wrench,
   BookOpen,
-  Check,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { InteractiveTilt } from "./InteractiveTilt";
@@ -61,10 +60,10 @@ export function EngineeringShowcase() {
   const domainIcons: Record<string, React.ReactNode> = {
     "01": <Code className="w-4 h-4 text-sky-400" />,
     "02": <Terminal className="w-4 h-4 text-indigo-400" />,
-    "03": <Server className="w-4 h-4 text-emerald-400" />,
-    "04": <Database className="w-4 h-4 text-cyan-400" />,
-    "05": <Wrench className="w-4 h-4 text-amber-400" />,
-    "06": <BookOpen className="w-4 h-4 text-violet-400" />,
+    "03": <Database className="w-4 h-4 text-cyan-400" />,
+    "04": <Wrench className="w-4 h-4 text-amber-400" />,
+    "05": <BookOpen className="w-4 h-4 text-violet-400" />,
+    "06": <Server className="w-4 h-4 text-emerald-400" />,
   };
 
   const activeCategory = skills[activeDomainIndex] || skills[0];
@@ -224,40 +223,15 @@ export function EngineeringShowcase() {
                       </p>
 
                       {/* Skills Cards Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
                         {activeCategory.skills.map((skill, sIdx) => (
                           <div
                             key={sIdx}
-                            className={`p-4 rounded-xl border transition-all ${
-                              skill.highlight
-                                ? "bg-cobalt/10 border-cobalt/35"
-                                : "bg-neutral-900/50 border-neutral-800/80"
-                            }`}
+                            className="p-4 rounded-xl border bg-neutral-900/50 border-neutral-800/80 hover:border-cobalt/45 transition-all flex items-center"
                           >
-                            <div className="flex items-center justify-between gap-2 mb-2">
-                              <span className="text-sm font-semibold text-white">
-                                {skill.name}
-                              </span>
-                              {skill.highlight && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-mono text-sky-300 bg-sky-500/15 px-2 py-0.5 rounded-full border border-sky-400/25">
-                                  <Check className="w-2.5 h-2.5" />
-                                  Core
-                                </span>
-                              )}
-                            </div>
-
-                            {skill.tags && (
-                              <div className="flex flex-wrap gap-1.5">
-                                {skill.tags.map((tag, tIdx) => (
-                                  <span
-                                    key={tIdx}
-                                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/50 text-neutral-300 border border-white/10"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
+                            <span className="text-sm font-semibold text-white">
+                              {skill.name}
+                            </span>
                           </div>
                         ))}
                       </div>
