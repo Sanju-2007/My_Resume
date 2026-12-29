@@ -27,6 +27,9 @@ export function EngineeringShowcase() {
   // Active skill domain index (0 to 5) in Skills Explorer
   const [activeDomainIndex, setActiveDomainIndex] = useState<number>(0);
 
+  // Active domain illuminated in Skill Constellation
+  const [constellationIndex, setConstellationIndex] = useState<number>(0);
+
   // Active view mode: "explorer" | "comparison" | "matrix"
   const [viewMode, setViewMode] = useState<"explorer" | "comparison" | "matrix">("explorer");
 
@@ -344,13 +347,15 @@ export function EngineeringShowcase() {
                   VIEW 3: INTERACTIVE SKILL CONSTELLATION GRID
                  -------------------------------------------------------- */}
               {viewMode === "matrix" && (
-                <div className="relative w-full h-[460px] sm:h-[490px] p-6 sm:p-10 flex flex-col justify-between bg-black cursor-crosshair">
+                <div className="relative w-full min-h-[460px] sm:min-h-[490px] p-6 sm:p-10 flex flex-col justify-between bg-black cursor-crosshair">
                   <div className="flex items-center justify-between text-xs font-mono text-neutral-400 z-10">
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-blue-500" />
-                      SKILL CONSTELLATION // ALL 6 DOMAINS
+                      <span className="w-2 h-2 rounded-full bg-cobalt animate-ping" />
+                      SKILL CONSTELLATION // HOVER A DOMAIN TO REVEAL
                     </span>
-                    <span className="hidden sm:inline">MOVE CURSOR TO ILLUMINATE</span>
+                    <span className="hidden sm:inline text-sky-300">
+                      ILLUMINATING: {skills[constellationIndex]?.index} · {skills[constellationIndex]?.name.toUpperCase()}
+                    </span>
                   </div>
 
                   {/* Cursor-Reactive Dots Grid */}
@@ -390,26 +395,66 @@ export function EngineeringShowcase() {
                     })}
                   </div>
 
-                  {/* Foreground Skill Summary Pills */}
-                  <div className="relative z-10 max-w-2xl space-y-4 pointer-events-none my-auto">
-                    <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
-                      End-to-End Technical Toolkit.
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {skills.map((cat) => (
-                        <div
-                          key={cat.index}
-                          className="p-3 rounded-xl bg-black/75 border border-white/15 backdrop-blur-md"
-                        >
-                          <div className="text-[10px] font-mono text-sky-300 uppercase">
-                            {cat.index} · {cat.name}
-                          </div>
-                          <div className="text-xs text-neutral-200 mt-1 truncate">
-                            {cat.skills.map((s) => s.name).join(" · ")}
-                          </div>
-                        </div>
-                      ))}
+                  {/* Foreground Interactive Constellation Nodes + Live Reveal */}
+                  <div className="relative z-10 w-full space-y-5 my-auto py-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {skills.map((cat, idx) => {
+                        const isLit = idx === constellationIndex;
+                        return (
+                          <button
+                            key={cat.index}
+                            type="button"
+                            onMouseEnter={() => setConstellationIndex(idx)}
+                            onFocus={() => setConstellationIndex(idx)}
+                            onClick={() => setConstellationIndex(idx)}
+                            className={`text-left p-3.5 rounded-xl border backdrop-blur-md transition-all duration-200 ${
+                              isLit
+                                ? "bg-cobalt/20 border-cobalt/70 shadow-[0_0_24px_rgba(49,94,251,0.3)] scale-[1.02]"
+                                : "bg-black/70 border-white/10 opacity-55 hover:opacity-90"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between text-[10px] font-mono uppercase">
+                              <span className={isLit ? "text-sky-300 font-bold" : "text-neutral-400"}>
+                                {cat.index}
+                              </span>
+                              <span className="text-neutral-500">
+                                {cat.skills.length} skills
+                              </span>
+                            </div>
+                            <div className="text-xs sm:text-sm font-semibold text-white mt-1 truncate">
+                              {cat.name}
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
+
+                    {/* Live Revealed Domain Panel */}
+                    {skills[constellationIndex] && (
+                      <div className="p-4 sm:p-5 rounded-2xl bg-black/85 border border-cobalt/40 backdrop-blur-md space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            {domainIcons[skills[constellationIndex].index]}
+                            <span className="text-sm sm:text-base font-bold text-white">
+                              {skills[constellationIndex].name}
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-mono text-sky-300">
+                            {skills[constellationIndex].description}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {skills[constellationIndex].skills.map((skill, sIdx) => (
+                            <span
+                              key={sIdx}
+                              className="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/15"
+                            >
+                              {skill.name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="relative z-10 flex items-center justify-between text-xs font-mono text-neutral-400 border-t border-neutral-900 pt-3">
