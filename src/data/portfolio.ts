@@ -159,11 +159,11 @@ export const portfolioData: PortfolioData = {
   about: {
     headline: "Curious by nature. Engineer by practice.",
     leadParagraph:
-      "I'm the kind of person who takes ideas apart just to see how they work—and then builds them back simpler, faster, and better.",
+      "I believe great engineering starts with curiosity, a willingness to learn fast, and the adaptability to solve real problems with clarity.",
     paragraphs: [
-      "Hi, I'm Sanjay—a Computer Science student at JNTUH University College of Engineering, Hyderabad, with a habit of asking 'why' and 'what if' until something clicks.",
-      "I learn fastest by jumping straight in. Give me an unfamiliar tool, a blank screen, or a messy problem, and I'll figure it out piece by piece—staying flexible, curious, and calm when things change.",
-      "Outside of code, you'll usually find me on a cricket pitch, coordinating between classmates and faculty as a Class Representative, or helping run campus tech events like QUEST. At the end of the day, I just enjoy working with good people to build things that genuinely matter.",
+      "I am a Computer Science student at JNTUH University College of Engineering, Hyderabad, driven by genuine curiosity about how technology works and how thoughtful problem-solving can make everyday experiences simpler and better.",
+      "As a fast learner, I adapt quickly to new tools, ideas, and environments. I am comfortable stepping into unfamiliar territory, breaking down complex challenges, and staying flexible as goals evolve.",
+      "Beyond academics, serving as a Class Representative (CR) for over a year and volunteering for the QUEST National-Level Technical Symposium has strengthened my communication, teamwork, and reliability. I am eager to bring a positive, adaptable mindset to collaborative engineering teams.",
     ],
     principles: [
       {
